@@ -14,11 +14,7 @@
 
           <div class="field-wrap field-pitch">
             <div class="field-head">
-              <label for="pitch" class="field-label">{{ swarmType === 'investor' ? 'Deck or pitch' : 'Pitch' }}</label>
-              <div class="field-head-right">
-                <button v-if="!pitchText.trim() && !deckFile" type="button" class="template-btn" @click="fillTemplate">Use the template</button>
-                <span class="field-meta">{{ pitchText.length.toLocaleString() }} / 20,000</span>
-              </div>
+              <label for="pitch" class="field-label">{{ swarmType === 'investor' ? 'Website, chat, pitch or deck' : 'Website, chat or pitch' }}</label>
             </div>
             <textarea
               id="pitch"
@@ -27,19 +23,12 @@
               class="textarea"
               :placeholder="activeSwarm.placeholder"
               :disabled="submitting || !!deckFile"
-              maxlength="20000"
+              :maxlength="MAX_PITCH_CHARS"
             />
 
             <DeckDropzone v-if="swarmType === 'investor'" v-model:file="deckFile" :disabled="submitting" />
 
-            <ul v-if="!deckFile" class="pitch-checklist" aria-label="Sections the panel looks for">
-              <li
-                v-for="c in activeSwarm.checks"
-                :key="c.key"
-                class="check-item"
-                :class="{ done: hasSection(c) }"
-              >{{ c.label.charAt(0).toUpperCase() + c.label.slice(1) }}<span class="sr-only">{{ hasSection(c) ? ' covered' : ' missing' }}</span></li>
-            </ul>
+            <p v-if="inputNote && !deckFile" class="input-note" role="status">{{ inputNote }}</p>
           </div>
         </section>
 
@@ -65,27 +54,17 @@
 
           <div class="side-block field-wrap field-size">
             <div class="field-head">
-              <label for="size" class="field-label">Panel size</label>
+              <span id="size-label" class="field-label">Panel size</span>
               <span class="field-meta">{{ agentCount }} reviewers · {{ sizeNote }}</span>
             </div>
-            <input
-              id="size"
-              v-model.number="agentCount"
-              class="size-slider"
-              type="range"
-              min="20"
-              max="500"
-              step="10"
-              :disabled="submitting"
-            />
-            <div class="size-presets">
-              <button v-for="n in [20, 100, 250, 500]" :key="n" type="button" :class="{ active: agentCount === n }" @click="agentCount = n">{{ n }}</button>
+            <div class="size-presets" role="group" aria-labelledby="size-label">
+              <button v-for="n in [20, 100, 250, 500]" :key="n" type="button" :class="{ active: agentCount === n }" :aria-pressed="agentCount === n" :disabled="submitting" @click="agentCount = n">{{ n }}</button>
             </div>
           </div>
 
           <div v-if="locked" class="pack-note">
             <p class="pack-title">{{ activeSwarm.label }} reviews come with review packs.</p>
-            <p class="pack-copy">The free tier covers Validate reviews. Investor and Launch reviews, larger panels and PDF export are part of packs, launching soon.</p>
+            <p class="pack-copy">Validate reviews are free.</p>
             <router-link :to="{ path: '/', hash: '#pricing' }" class="pack-link">See planned pricing</router-link>
           </div>
 
@@ -123,7 +102,7 @@
     <transition name="launch">
       <div v-if="launching" class="launch-overlay" role="status">
         <p class="launch-label">Convening the panel</p>
-        <p class="launch-sub">{{ agentCount }} {{ activeSwarm.agentNoun }} · {{ deckFile ? 'reading your deck' : 'reading your pitch' }}</p>
+        <p class="launch-sub">{{ agentCount }} {{ activeSwarm.agentNoun }} · {{ deckFile ? 'reading your deck' : kind === 'link' ? 'reading your website' : 'reading your pitch' }}</p>
         <div class="launch-bar" aria-hidden="true"><span></span></div>
       </div>
     </transition>
@@ -139,6 +118,7 @@ import DeckDropzone from '../../components/swarm/DeckDropzone.vue'
 import { trackRoastStart } from '../../lib/analytics'
 import { track } from '../../lib/thirdParty'
 import { hasAcceptedRunTerms, acceptRunTerms } from '../../lib/consent'
+import { MAX_PITCH_CHARS, pitchKind } from '../../lib/pitchInput'
 import { SWARMS, isLocked } from '../../lib/swarms'
 import { BILLING_ENABLED } from '../../lib/account'
 
@@ -181,21 +161,18 @@ const showRunConsent = computed(() => !_tosAccepted && hasContent.value)
 
 const locked = computed(() => isLocked(activeSwarm.value))
 
+const kind = computed(() => pitchKind(pitchText.value))
+const inputNote = computed(() => ({
+  link: 'The panel will read the text on this page and respond to it.',
+  chat_link: "We can't open chat links. Copy the messages from the chat and paste them here instead.",
+}[kind.value] || ''))
+
 const canSubmit = computed(() => {
   if (locked.value) return false
   if (!runConsent.value) return false
   if (swarmType.value === 'investor' && deckFile.value) return true
-  // Mirrors the backend floor (MIN_PITCH_WORDS) so mash never reaches the API.
-  return (pitchText.value.match(/[A-Za-z]{2,}/g) || []).length >= 8
+  return kind.value === 'text' || kind.value === 'link'
 })
-
-function fillTemplate() {
-  pitchText.value = activeSwarm.value.template
-}
-
-function hasSection(check) {
-  return check.pattern?.test(pitchText.value.toLowerCase()) || false
-}
 
 // With billing on, larger panels and pack-only types cost one credit.
 const FREE_MAX_AGENTS = 20
@@ -208,8 +185,9 @@ const sizeNote = computed(() => {
 const runHint = computed(() => {
   if (submitting.value) return 'sending…'
   if (locked.value) return 'switch to Validate for a free review'
+  if (!hasContent.value) return 'paste something to review first'
   if (!runConsent.value) return 'agree to the terms first'
-  if (!canSubmit.value) return deckFile.value ? 'PDF ready' : 'fill the pitch first'
+  if (!canSubmit.value) return deckFile.value ? 'PDF ready' : kind.value === 'chat_link' ? 'paste the messages, not the link' : 'add a little more detail'
   if (deckFile.value) return `${agentCount.value} ${activeSwarm.value.agentNoun} · deck mode · ~90s`
   return `${agentCount.value} ${activeSwarm.value.agentNoun} · ~60s`
 })
@@ -226,6 +204,7 @@ async function onSubmit() {
     const res = isDeck
       ? await roastApi.createDeck(deckFile.value, agentCount.value, swarmType.value)
       : await roastApi.create(pitchText.value.trim(), agentCount.value, swarmType.value)
+    const source = isDeck ? 'deck' : kind.value
     const jobId = res.job_id || res.data?.job_id
     if (!jobId) throw new Error('No job_id in response')
     trackRoastStart(jobId, {
@@ -233,9 +212,9 @@ async function onSubmit() {
       pitchLength: isDeck ? null : pitchText.value.trim().length,
       nAgents: agentCount.value,
       swarmType: swarmType.value,
-      source: isDeck ? 'deck' : 'text',
+      source,
     }).catch(() => {})
-    track('roast_start', { swarm_type: swarmType.value, source: isDeck ? 'deck' : 'text', n_agents: agentCount.value })
+    track('roast_start', { swarm_type: swarmType.value, source, n_agents: agentCount.value })
     await new Promise(r => setTimeout(r, 800))
     router.push({ name: 'Watching', params: { jobId } })
   } catch (e) {
@@ -280,15 +259,8 @@ async function onSubmit() {
 .sub-lede { margin: var(--space-3) 0 var(--space-6); max-width: 62ch; color: var(--ink-2); line-height: 1.55; }
 
 .field-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); margin-bottom: var(--space-2); }
-.field-head-right { display: flex; align-items: baseline; gap: var(--space-4); }
 .field-label { font-size: var(--text-sm); font-weight: 700; color: var(--ink); padding: 0; }
 .field-meta { font-size: var(--text-sm); color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.template-btn {
-  font: inherit; font-size: var(--text-sm); color: var(--ink-2);
-  background: none; border: 0; padding: 0; cursor: pointer;
-  text-decoration: underline; text-underline-offset: 3px;
-}
-.template-btn:hover { color: var(--ink); }
 
 .textarea {
   display: block;
@@ -309,21 +281,6 @@ async function onSubmit() {
 .textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px oklch(50% 0.11 250 / 0.15); }
 .textarea:disabled { background: var(--paper-2); color: var(--ink-3); }
 
-.pitch-checklist { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
-.check-item { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--ink-3); }
-.check-item::before {
-  content: '';
-  flex-shrink: 0;
-  width: 12px; height: 12px;
-  border: 1.5px solid var(--rule-2);
-  border-radius: 2px;
-  transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
-}
-.check-item.done { color: var(--ink); }
-.check-item.done::before {
-  background: var(--live) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.2 2.2 4.8-4.8' fill='none' stroke='white' stroke-width='1.6'/%3E%3C/svg%3E") center / 10px no-repeat;
-  border-color: var(--live);
-}
 
 .sub-side { padding: var(--space-7) var(--space-6) var(--space-6); display: flex; flex-direction: column; gap: var(--space-6); background: var(--paper-2); }
 .side-block { margin: 0; padding: 0; border: 0; min-width: 0; }
@@ -347,7 +304,7 @@ async function onSubmit() {
 .pack-copy { margin: 0; font-size: var(--text-sm); line-height: 1.55; color: var(--ink-2); }
 .pack-link { justify-self: start; font-size: var(--text-sm); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
-.size-slider { width: 100%; accent-color: var(--ink); margin: var(--space-2) 0; }
+.input-note { margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--ink-2); }
 .size-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
 .size-presets button {
   font: inherit; font-size: var(--text-sm); font-variant-numeric: tabular-nums;

@@ -71,5 +71,8 @@ services:
         sync: false
       - key: STRIPE_WEBHOOK_SECRET
         sync: false
+      # Google Analytics Measurement Protocol secret: counts MCP reviews per AI app.
+      - key: GA_API_SECRET
+        sync: false
       - key: APP_BASE_URL
         value: https://swarmie.harshpatadia.com

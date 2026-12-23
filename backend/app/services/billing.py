@@ -101,6 +101,21 @@ def consume(user_id: str, ref: str) -> bool:
     return bool(_rpc("consume_credit", {"p_user": user_id, "p_ref": ref}))
 
 
+def grant_mcp_trial(user_id: str) -> None:
+    """One free credit per account, ever: the ledger's unique ref ignores repeats."""
+    try:
+        resp = httpx.post(
+            f"{Config.SUPABASE_URL.rstrip('/')}/rest/v1/credit_ledger",
+            params={"on_conflict": "ref"},
+            headers={**_svc_headers(), "Prefer": "return=minimal,resolution=ignore-duplicates"},
+            json={"user_id": user_id, "delta": 1, "reason": "grant", "ref": f"mcp_trial:{user_id}"},
+            timeout=_TIMEOUT,
+        )
+        resp.raise_for_status()
+    except httpx.HTTPError as exc:
+        raise BillingError(f"mcp trial grant failed: {exc}") from exc
+
+
 def refund(user_id: str, ref: str) -> bool:
     try:
         return bool(_rpc("refund_credit", {"p_user": user_id, "p_ref": ref}))

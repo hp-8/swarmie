@@ -7,24 +7,23 @@
         <div class="hero-copy">
           <h1 class="hero-title">Find the problem you can't see yet.</h1>
           <p class="hero-lede">
-            A panel of synthetic reviewers reads your pitch the way Reddit, Hacker News and
-            Product Hunt would. You get a decision memo: what's working, the risks you missed,
-            and what to test this week.
+            A panel of AI reviewers reads your startup and responds. You get a short memo: what works,
+            the risks you missed, and what to test this week.
           </p>
 
           <form class="quick" @submit.prevent="startDraft">
-            <label for="quick-pitch" class="quick-label">Your pitch</label>
+            <label for="quick-pitch" class="quick-label">Your website, a chat, or your pitch</label>
             <textarea
               id="quick-pitch"
               v-model="draft"
               class="quick-input"
               rows="4"
               data-clarity-mask="true"
-              placeholder="Problem, product, audience, pricing, competitors. A few honest sentences is enough."
+              placeholder="Paste your website link, a ChatGPT or Claude chat, or a few sentences about what you're building."
             ></textarea>
             <div class="quick-row">
               <button type="submit" class="btn">Convene the panel</button>
-              <span class="quick-meta">Free, no signup · about a minute</span>
+              <span class="quick-meta">Free, no signup, about a minute</span>
             </div>
           </form>
           <p class="disclose">
@@ -52,40 +51,32 @@
         </figure>
       </section>
 
-      <section class="note" aria-labelledby="note-title">
-        <h2 id="note-title" class="note-title">A note on the reviewers</h2>
-        <p class="note-body">
-          They are AI agents, not real users. They are sometimes wrong and often too agreeable, and
-          they cannot tell you your market size. Use the memo to find the questions worth asking real
-          people, before those conversations and your code cost you, not to declare product-market fit.
-        </p>
-      </section>
-
       <section class="how" aria-labelledby="how-title">
         <h2 id="how-title" class="sec-title">How a review works</h2>
         <ol class="steps">
           <li>
             <span class="step-num">1</span>
-            <h3 class="step-title">Submit the pitch</h3>
-            <p class="step-copy">Paste deck text, landing copy or a few sentences. The panel reads the problem, audience, price and competitors.</p>
+            <h3 class="step-title">Paste what you have</h3>
+            <p class="step-copy">Your website link, a chat where you worked on the idea, or a few sentences.</p>
           </li>
           <li>
             <span class="step-num">2</span>
-            <h3 class="step-title">The panel reacts</h3>
-            <p class="step-copy">Reviewers in the style of community archetypes, from skeptics to lurkers, comment, upvote or scroll past, and say why.</p>
+            <h3 class="step-title">The panel responds</h3>
+            <p class="step-copy">Skeptics, fans and lurkers comment, upvote or scroll past, and say why.</p>
           </li>
           <li>
             <span class="step-num">3</span>
             <h3 class="step-title">Read the memo</h3>
-            <p class="step-copy">A recommendation with its confidence, the hidden risks, each objection with the question to ask five real users, and a path forward.</p>
+            <p class="step-copy">A recommendation, the risks, and the questions to ask real people next.</p>
           </li>
         </ol>
+        <p class="mcp-line">Already talking it through with an AI? <router-link to="/mcp">Run the panel from Claude or ChatGPT</router-link>.</p>
       </section>
 
       <section class="archive-strip" aria-labelledby="archive-title">
         <div class="strip-head">
           <h2 id="archive-title" class="sec-title">From the memo archive</h2>
-          <p class="strip-lede">Famous pitches, as they were told, through the same panel. Unedited output.</p>
+          <p class="strip-lede">Famous pitches, through the same panel.</p>
           <router-link to="/roasts" class="strip-all">See all {{ archive.length }} memos</router-link>
         </div>
         <div class="strip-row">
@@ -96,17 +87,10 @@
       <section id="pricing" class="pricing" aria-labelledby="pricing-title">
         <div class="pricing-head">
           <h2 id="pricing-title" class="pricing-title">Pay per review.<br />Never per month.</h2>
-          <p class="pricing-note">
-            Free reviews stay free. When you need a bigger panel, an investor read of your deck or a
-            launch rehearsal, buy a pack and use it when it matters.
-          </p>
         </div>
 
         <div class="rate-card">
-          <div class="rate-intro">
-            <p class="intro-title">Every pack</p>
-            <p class="intro-copy">One credit runs one full review, at any panel size. Buy once, no subscription.</p>
-          </div>
+          <p class="pricing-note">Small reviews are free. A credit gets you one full review, with up to 500 reviewers.</p>
           <div
             v-for="(plan, i) in PLANS"
             :key="plan.key"
@@ -150,28 +134,10 @@
         </div>
       </section>
 
-      <section class="founder" aria-labelledby="founder-title">
-        <div class="founder-main">
-          <h2 id="founder-title" class="sec-title">Built by Harsh Patadia</h2>
-          <p class="founder-bio">
-            I build for founders. Swarmie is how I think about early-stage validation: fast, honest,
-            focused on the objection you actually need to hear. If you want a human in the loop, to ship
-            the MVP, sharpen the pitch or prep the raise, that's the day job.
-          </p>
-          <a href="https://harshpatadia.com" target="_blank" rel="noopener" class="btn btn-ghost">Work with me</a>
-        </div>
-        <ul class="founder-links" aria-label="Elsewhere">
-          <li><a href="https://github.com/hp-8" target="_blank" rel="noopener">github.com/hp-8</a></li>
-          <li><a href="https://x.com/harshpatadia_" target="_blank" rel="noopener">x.com/harshpatadia_</a></li>
-          <li><a href="https://www.linkedin.com/in/harsh-patadia" target="_blank" rel="noopener">linkedin.com/in/harsh-patadia</a></li>
-          <li><a href="https://harshpatadia.com" target="_blank" rel="noopener">harshpatadia.com</a></li>
-        </ul>
-      </section>
-
-      <section class="closing">
-        <h2 class="closing-title">What would a panel find in your pitch?</h2>
-        <router-link to="/new" class="btn">Submit a pitch</router-link>
-      </section>
+      <p class="founder">
+        Built by <a href="https://harshpatadia.com" target="_blank" rel="noopener">Harsh Patadia</a>, who helps
+        founders ship MVPs and sharpen pitches.
+      </p>
     </main>
 
     <SiteFooter />
@@ -215,16 +181,13 @@ const PLANS = [
   { key: 'free', name: 'Free', short: 'Free', qty: 'Unlimited', unit: 'small reviews', price: '$0', cta: '/new' },
   { key: 'try', name: 'Try pack', short: 'Try', qty: '5', unit: 'full reviews', price: '$5', perReview: '$1.00' },
   { key: 'starter', name: 'Starter pack', short: 'Starter', qty: '20', unit: 'full reviews', price: '$15', perReview: '$0.75', regular: '$25', save: '40%' },
-  { key: 'sprint', name: 'Sprint pack', short: 'Sprint', qty: '100', unit: 'full reviews, for a validation sprint', price: '$49', perReview: '$0.49', regular: '$82', save: '40%', hero: true },
+  { key: 'sprint', name: 'Sprint pack', short: 'Sprint', qty: '100', unit: 'full reviews', price: '$49', perReview: '$0.49', regular: '$82', save: '40%', hero: true },
 ]
 
 // What each plan includes, one cell per plan above. true = included, false = not.
 const RATE_ROWS = [
   { label: 'Panel size', cells: ['20 reviewers', 'Up to 500', 'Up to 500', 'Up to 500'] },
-  { label: 'Full decision memo', cells: [true, true, true, true] },
-  { label: 'Validate reviews', cells: [true, true, true, true] },
-  { label: 'Investor reviews and deck upload', cells: [false, true, true, true] },
-  { label: 'Launch reviews', cells: [false, true, true, true] },
+  { label: 'Investor and Launch reviews, deck upload', cells: [false, true, true, true] },
   { label: 'PDF export and share card', cells: [false, true, true, true] },
 ]
 
@@ -248,8 +211,6 @@ function startDraft() {
 }
 .btn:hover { background: var(--ink-2); }
 .btn:active { transform: translateY(1px); }
-.btn-ghost { background: var(--paper); color: var(--ink); border-color: var(--rule-2); }
-.btn-ghost:hover { background: var(--paper-3); border-color: var(--ink-4); }
 
 /* Hero: offer + working form beside a real-shaped memo */
 .hero {
@@ -303,10 +264,8 @@ function startDraft() {
 .s-action { margin: var(--space-5) 0 0; padding: var(--space-3) var(--space-4); background: var(--paper-2); border-top: 1px solid var(--rule-2); font-size: var(--text-sm); line-height: 1.55; }
 
 /* Sections */
-.note, .how, .founder, .closing { max-width: 1200px; margin: 0 auto; padding: var(--space-8) var(--space-6); border-top: 1px solid var(--rule); }
-.note { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-6); }
-.note-title, .sec-title { margin: 0; font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.015em; }
-.note-body { margin: 0; font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.6; color: var(--ink-2); max-width: 64ch; }
+.how { max-width: 1200px; margin: 0 auto; padding: var(--space-8) var(--space-6); border-top: 1px solid var(--rule); }
+.sec-title { margin: 0; font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.015em; }
 
 .steps { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
 .steps li { padding: var(--space-5) var(--space-5) 0 0; }
@@ -316,15 +275,9 @@ function startDraft() {
 .step-copy { margin: var(--space-2) 0 0; line-height: 1.6; color: var(--ink-2); max-width: 40ch; }
 
 
-.founder { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-7); }
-.founder-bio { margin: var(--space-4) 0 var(--space-5); line-height: 1.65; color: var(--ink-2); max-width: 62ch; }
-.founder-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); align-content: start; font-size: var(--text-sm); }
-.founder-links a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
-.founder-links a:hover { color: var(--ink); }
-
-.closing { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5); padding-block: var(--space-9); }
-.closing-title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(30px, 3.6vw, 48px); line-height: 1.1; letter-spacing: -0.02em; max-width: 20ch; }
-
+.mcp-line { margin: var(--space-6) 0 0; color: var(--ink-2); }
+.mcp-line a, .founder a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.founder { max-width: 1320px; margin: 0 auto; padding: 0 var(--space-6) var(--space-8); color: var(--ink-2); }
 
 @media (max-width: 1024px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); padding-top: var(--space-8); }
@@ -333,8 +286,7 @@ function startDraft() {
 @media (max-width: 767px) {
   .hero { padding: var(--space-7) var(--space-4) var(--space-7); }
   .sample-sheet { transform: none; animation: none; padding: var(--space-5) var(--space-4); }
-  .note, .how, .founder, .closing { padding-inline: var(--space-4); }
-  .note, .founder { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .how, .founder { padding-inline: var(--space-4); }
   .steps { grid-template-columns: minmax(0, 1fr); }
   .steps li, .steps li + li { padding: var(--space-4) 0; border-left: 0; border-bottom: 1px solid var(--rule); }
 }
@@ -347,9 +299,8 @@ function startDraft() {
 
 /* Pricing: a rate card */
 .pricing { max-width: 1320px; margin: 0 auto; padding: var(--space-9) var(--space-6); border-top: 1px solid var(--rule); }
-.pricing-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-8); align-items: end; }
 .pricing-title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.025em; }
-.pricing-note { margin: 0; color: var(--ink-2); line-height: 1.65; max-width: 56ch; }
+.pricing-note { grid-column: 1; grid-row: 1; align-self: end; margin: 0; padding: var(--space-6) var(--space-5); font-size: var(--text-sm); color: var(--ink-2); line-height: 1.6; }
 
 .rate-card {
   margin-top: var(--space-7);
@@ -372,7 +323,7 @@ function startDraft() {
 .rate-hero .rate-per { color: oklch(100% 0 0 / 0.68); }
 .rate-launch { margin: var(--space-2) 0 0; font-size: var(--text-sm); line-height: 1.45; color: var(--ink); font-weight: 600; }
 .rate-hero .rate-launch { color: var(--paper); }
-.rate-legal { grid-column: 1 / -1; margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--ink-3); }
+.rate-legal { grid-column: 1 / -1; margin: 0; padding: var(--space-3) var(--space-5); border-top: 1px solid var(--rule); font-size: var(--text-sm); color: var(--ink-3); }
 /* Pushes every CTA to the card bottom so buttons line up across columns. */
 .rate-spacer { flex: 1 0 var(--space-5); }
 .rate-cta {
@@ -413,18 +364,14 @@ a.rate-cta:hover, .rate-buy:hover:not(:disabled) { background: var(--ink-2); }
   .archive-strip, .pricing { padding-inline: var(--space-4); }
   .strip-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--space-3); margin-inline: calc(var(--space-4) * -1); padding: 0 var(--space-4) var(--space-2); scrollbar-width: none; }
   .strip-row > * { flex: 0 0 82%; scroll-snap-align: start; }
-  .pricing-head { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .rate-card { grid-template-columns: minmax(0, 1fr); }
+  .pricing-note { grid-row: auto; }
   .rate { grid-column: 1 !important; grid-row: auto; border-left: 0; border-top: 1px solid var(--rule); }
-  .rate-intro + .rate { border-top: 0; }
+  .rate-table { border-top: 1px solid var(--rule); }
   .rate-table { grid-row: auto; table-layout: auto; }
   .rate-table thead { display: table-header-group; }
   .rate-table thead th { font-size: var(--text-xs); color: var(--ink-3); font-weight: 600; }
   .rate-table th, .rate-table td { padding: var(--space-3) var(--space-2); }
   .rate-table tbody th { width: auto; }
 }
-.rate-intro { grid-column: 1; grid-row: 1; padding: var(--space-6) var(--space-5); display: flex; flex-direction: column; justify-content: flex-end; }
-.intro-title { margin: 0; font-weight: 700; }
-.intro-copy { margin: var(--space-2) 0 0; font-size: var(--text-sm); line-height: 1.55; color: var(--ink-3); max-width: 28ch; }
-@media (max-width: 767px) { .rate-intro { display: none; } }
 </style>

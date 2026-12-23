@@ -1,3 +1,4 @@
+# AI assistants and their crawlers are welcome. Plain-text summary: /llms.txt
 User-agent: *
 Allow: /
 Disallow: /run/

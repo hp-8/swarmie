@@ -13,7 +13,7 @@
 
     <!-- Core SEO -->
     <title>Swarmie: find the problem you can’t see yet</title>
-    <meta name="description" content="Paste your pitch. A panel of AI reviewers writes you a decision memo: what’s working, the risks you missed, and what to test this week. Free, no signup." />
+    <meta name="description" content="Give it a website link, a chat or a few sentences. A panel of AI reviewers writes you a decision memo: what works, the risks you missed and what to test this week. Free, no signup." />
     <meta name="keywords" content="startup validation, founder tools, AI swarm, pitch feedback, PMF score, user research, customer interviews, AI agents, market validation, ICP fit" />
     <meta name="author" content="Harsh Patadia" />
     <link rel="canonical" href="https://swarmie.harshpatadia.com/" />
@@ -22,7 +22,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Swarmie" />
     <meta property="og:title" content="Swarmie: find the problem you can’t see yet" />
-    <meta property="og:description" content="Paste your pitch. A panel of AI reviewers writes you a decision memo: what’s working, the risks you missed, and what to test this week. Free, no signup." />
+    <meta property="og:description" content="Give it a website link, a chat or a few sentences. A panel of AI reviewers writes you a decision memo: what works, the risks you missed and what to test this week. Free, no signup." />
     <meta property="og:url" content="https://swarmie.harshpatadia.com/" />
     <meta property="og:image" content="https://swarmie.harshpatadia.com/og-image.png" />
     <meta property="og:image:alt" content="Swarmie: find the problem you can’t see yet. A sample decision memo with a verdict, a hidden risk and a next step." />
@@ -32,7 +32,7 @@
     <!-- Twitter card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Swarmie: find the problem you can’t see yet" />
-    <meta name="twitter:description" content="Paste your pitch. A panel of AI reviewers writes you a decision memo: what’s working, the risks you missed, and what to test this week. Free, no signup." />
+    <meta name="twitter:description" content="Give it a website link, a chat or a few sentences. A panel of AI reviewers writes you a decision memo: what works, the risks you missed and what to test this week. Free, no signup." />
     <meta name="twitter:image" content="https://swarmie.harshpatadia.com/og-image.png" />
     <meta name="twitter:image:alt" content="A sample Swarmie decision memo: verdict, hidden risk and next step." />
 
@@ -44,15 +44,17 @@
       "name": "Swarmie",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "description": "Paste your pitch. A panel of AI reviewers writes you a decision memo: what’s working, the risks you missed, and what to test this week. Free, no signup.",
+      "description": "Give it a website link, a chat or a few sentences. A panel of AI reviewers writes you a decision memo: what works, the risks you missed and what to test this week. Free, no signup.",
       "url": "https://swarmie.harshpatadia.com/",
       "image": "https://swarmie.harshpatadia.com/og-image.png",
       "license": "https://www.gnu.org/licenses/agpl-3.0",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
+      "offers": [
+        { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD", "description": "Validate reviews with up to 20 AI reviewers" },
+        { "@type": "Offer", "name": "Try pack", "price": "5", "priceCurrency": "USD", "description": "5 full reviews" },
+        { "@type": "Offer", "name": "Starter pack", "price": "15", "priceCurrency": "USD", "description": "20 full reviews, launch price" },
+        { "@type": "Offer", "name": "Sprint pack", "price": "49", "priceCurrency": "USD", "description": "100 full reviews, launch price" }
+      ],
+      "sameAs": ["https://github.com/hp-8/swarmie"],
       "author": {
         "@type": "Person",
         "name": "Harsh Patadia"

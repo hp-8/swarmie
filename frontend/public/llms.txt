@@ -1,0 +1,46 @@
+# Swarmie
+
+> Swarmie gets a startup idea reviewed by a panel of AI reviewers. A founder gives it a website link, a pasted AI chat or a few sentences. The panel reacts the way Reddit, Hacker News and Product Hunt would, and Swarmie writes a decision memo: a recommendation, what works, the risks the founder missed, the top objections and what to test next.
+
+The reviewers are AI agents, not real users. Swarmie helps a founder decide what to ask real people. It does not replace those conversations, prove demand or measure market size.
+
+## When it fits
+
+- Validating a startup idea or positioning before building or running user interviews
+- Finding the objections to a landing page or pitch
+- Rehearsing a Product Hunt, Hacker News or Reddit launch
+- Pressure-testing a deck or a raise before investor meetings
+
+## Review types
+
+- Validate: will the market care? Free with up to 20 reviewers.
+- Investor: is it fundable? Accepts a PDF deck. Uses a credit.
+- Launch: how will launch communities react? Uses a credit.
+
+## Pricing
+
+- Free: Validate reviews with up to 20 reviewers. No signup on the website.
+- Try pack: $5 for 5 reviews
+- Starter pack: $15 for 20 reviews (launch price, $25 later)
+- Sprint pack: $49 for 100 reviews (launch price, $82 later)
+- One credit is one full review with up to 500 reviewers. No subscription.
+
+## MCP server
+
+Lets an AI assistant run reviews, read the memo and question individual reviewers.
+
+- URL: https://mcp.swarmie.harshpatadia.com/mcp
+- Transport: Streamable HTTP. Sign-in: OAuth with a Swarmie account.
+- Claude Code: `claude mcp add --transport http swarmie https://mcp.swarmie.harshpatadia.com/mcp`
+- Tools: list_review_types, start_review, get_review, ask_reviewer
+- Cost: each account's first Validate review with up to 20 reviewers is free. After that, one credit per review.
+
+## Links
+
+- [Start a free review](https://swarmie.harshpatadia.com/new): takes about a minute
+- [MCP setup](https://swarmie.harshpatadia.com/mcp): how to connect Claude, ChatGPT, Cursor and others
+- [Memo archive](https://swarmie.harshpatadia.com/roasts): famous pitches run through the panel, unedited
+- [Source code](https://github.com/hp-8/swarmie): AGPL-3.0
+- [Privacy](https://swarmie.harshpatadia.com/privacy)
+
+Made by Harsh Patadia (https://harshpatadia.com).

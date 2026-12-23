@@ -5,7 +5,7 @@
       <router-link :to="{ path: '/', hash: '#memo' }" class="nav-link">Sample memo</router-link>
       <router-link to="/roasts" class="nav-link">Archive</router-link>
       <router-link :to="{ path: '/', hash: '#pricing' }" class="nav-link">Pricing</router-link>
-      <a href="https://github.com/hp-8/swarmie" target="_blank" rel="noopener" class="nav-link">GitHub</a>
+      <router-link to="/mcp" class="nav-link">MCP</router-link>
       <router-link v-if="BILLING_ENABLED" :to="session ? '/account' : '/signin'" class="nav-link nav-account">{{ session ? 'Account' : 'Sign in' }}</router-link>
       <router-link to="/new" class="nav-cta">Submit a pitch</router-link>
     </nav>
