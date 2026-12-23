@@ -43,7 +43,7 @@ Swarmie isn't a replacement for talking to real users. It's a **pre-interview fi
 
 ## How It Works
 
-1. **Paste** your pitch (problem / product / audience / pricing / competitors).
+1. **Paste** your website link, a ChatGPT or Claude chat, or your pitch.
 2. Swarmie parses it, then builds a swarm of 100–500 agents with distinct personas, biases, and tone.
 3. Agents react: post, comment, upvote, ask questions, raise objections — or scroll past. Each persona rolls its action from its archetype's likelihood distribution; silent ignores and upvotes cost zero tokens.
 4. You get a **decision brief**, not a vanity score:
@@ -59,6 +59,12 @@ Powered by:
 - **Two-tier model routing** (cheap reactions / deep agents + synthesis) and a transparent **Gemini fallback**.
 - Any OpenAI-compatible LLM (OpenAI, Anthropic via OpenRouter, Groq, Together, DeepSeek, **Ollama for local/free**).
 - **Supabase** for privacy-light analytics, run history, and feedback (optional).
+
+---
+
+## Use it from Claude, ChatGPT or Cursor
+
+Swarmie has a remote MCP server at `https://mcp.swarmie.harshpatadia.com/mcp`. The first small review on each account is free. Setup: [swarmie.harshpatadia.com/mcp](https://swarmie.harshpatadia.com/mcp).
 
 ---
 

@@ -1,8 +1,9 @@
 <template>
   <footer class="foot">
     <span class="brand-mark">Swarmie</span>
-    <span class="foot-meta">v2 · AGPL-3.0 · open source · reviewers are synthetic, always disclosed</span>
+    <span class="foot-meta">Open source. Reviewers are AI agents, not real users.</span>
     <nav class="foot-links" aria-label="Footer">
+      <router-link to="/mcp">MCP</router-link>
       <router-link to="/terms">Terms</router-link>
       <router-link to="/privacy">Privacy</router-link>
       <a href="https://github.com/hp-8/swarmie" target="_blank" rel="noopener">Source code</a>

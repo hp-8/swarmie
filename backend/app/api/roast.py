@@ -28,9 +28,10 @@ from flask import Blueprint, Response, jsonify, request, stream_with_context
 
 from ..config import Config
 from ..extensions import limiter
-from ..services import billing
+from ..services import ai_traffic, billing
 from . import analytics
 from ..services.job_store import RoastJob, make_store
+from ..services.link_reader import LinkError, find_link, read_link
 from ..services.swarm.pitch_parser import NOT_A_PITCH
 from ..services.swarm import (
     CHAT_SOFT_CAP,
@@ -83,6 +84,7 @@ def _is_stale(job: RoastJob) -> bool:
 # everything else (provider failures, retry exhaustion, bugs) maps to a generic
 # line so internals never reach the client. Raw tracebacks are always logged.
 _USER_FACING_ERROR_PREFIXES = ("Couldn't read the deck", "cancelled", NOT_A_PITCH)
+MAX_PITCH_CHARS = 60_000  # room for a pasted ChatGPT or Claude conversation
 MIN_PITCH_WORDS = 8  # cheap floor; the parser's is_pitch flag catches longer mash
 
 
@@ -344,11 +346,12 @@ def _charge_for_review(job: RoastJob):
 
     With billing off, pack-only review types stay locked (PAID_SWARMS_ENABLED)."""
     # Claude-connector (MCP) runs and deck uploads are paid features: always a credit.
-    paid_feature = request.headers.get("X-Swarmie-Source") == "mcp" or job.source == "deck"
+    mcp = _is_mcp()
+    paid_feature = mcp or job.source == "deck"
     if not billing.enabled():
         if paid_feature:
             return jsonify({
-                "error": "The Claude connector and deck uploads are part of review packs.",
+                "error": "The Swarmie MCP and deck uploads are part of review packs.",
                 "code": "pack_required",
             }), 402
         if job.swarm_type in Config.PAID_SWARMS and not Config.PAID_SWARMS_ENABLED:
@@ -363,11 +366,16 @@ def _charge_for_review(job: RoastJob):
     if err:
         return err
     try:
+        # A founder's first small review through the MCP is on us.
+        if mcp and not billing.needs_credit(job.swarm_type, job.n_agents):
+            billing.grant_mcp_trial(user.id)
         if not billing.consume(user.id, _credit_ref(job)):
             return jsonify({
                 "error": (
-                    "You're out of review credits. Buy a Starter pack to keep using the Claude "
-                    "connector and deck uploads." if paid_feature else
+                    "You're out of review credits. Your first Validate review through the MCP is free "
+                    f"with up to {Config.FREE_MAX_AGENTS} reviewers; after that each review uses one "
+                    f"credit. Packs start at $5: {Config.APP_BASE_URL.rstrip('/')}/account" if mcp else
+                    "You're out of review credits. Buy a pack to keep using deck uploads." if paid_feature else
                     "You're out of review credits. Buy a pack, or run a free review with 20 reviewers."
                 ),
                 "code": "no_credits",
@@ -380,16 +388,26 @@ def _charge_for_review(job: RoastJob):
     return None
 
 
+def _is_mcp() -> bool:
+    return request.headers.get("X-Swarmie-Source") == "mcp"
+
+
+def _counts_against_quota(resp) -> bool:
+    # "At capacity" and unreadable links aren't reviews, so they don't burn one.
+    return resp.status_code not in (503, 422)
+
+
 @roast_bp.route("", methods=["POST"])
+@limiter.limit("30 per hour")  # every attempt, so links can't be used to hammer other sites
 @limiter.limit(
     lambda: Config.RATE_LIMIT_ROAST,  # callable: env/test overridable
-    deduct_when=lambda resp: resp.status_code != 503,  # "at capacity" doesn't burn quota
+    deduct_when=_counts_against_quota,
 )
 def create_roast():
     """Start a new roast job.
 
     Two request shapes:
-      - JSON:      {"pitch": "<text>", "n_agents": <int?>, "swarm_type": <str?>}
+      - JSON:      {"pitch": "<text, pasted chat, or a website link>", "n_agents": <int?>, "swarm_type": <str?>}
       - multipart: file=<deck.pdf>, swarm_type=investor, n_agents=<int?>  (deck path)
     Returns: {"job_id": ...}
     """
@@ -427,9 +445,10 @@ def create_roast():
         pitch_text = (body.get("pitch") or "").strip()
         if not pitch_text:
             return jsonify({"error": "pitch is required"}), 400
-        if len(pitch_text) > 20000:
-            return jsonify({"error": "pitch too long (max 20000 chars)"}), 400
-        if len(re.findall(r"[A-Za-z]{2,}", pitch_text)) < MIN_PITCH_WORDS:
+        if len(pitch_text) > MAX_PITCH_CHARS:
+            return jsonify({"error": f"That's too long (max {MAX_PITCH_CHARS:,} characters)."}), 400
+        link = find_link(pitch_text, MIN_PITCH_WORDS)
+        if not link and len(re.findall(r"[A-Za-z]{2,}", pitch_text)) < MIN_PITCH_WORDS:
             return jsonify({"error": NOT_A_PITCH}), 400
 
         swarm_type = (body.get("swarm_type") or DEFAULT_SWARM).strip().lower()
@@ -439,7 +458,14 @@ def create_roast():
         n_agents = int(body.get("n_agents") or Config.ROAST_AGENT_COUNT)
         n_agents = max(10, min(n_agents, 500))  # clamp 10..500
 
-        job = _new_job(pitch_text=pitch_text, n_agents=n_agents, swarm_type=swarm_type)
+        if link:
+            try:
+                pitch_text = read_link(*link)
+            except LinkError as exc:
+                return jsonify({"error": str(exc), "code": "link_unreadable"}), 422
+
+        job = _new_job(pitch_text=pitch_text, n_agents=n_agents, swarm_type=swarm_type,
+                       source="link" if link else "text")
 
     # Capacity first, so a busy server never charges a credit.
     if not _roast_slots.acquire(blocking=False):
@@ -457,8 +483,9 @@ def create_roast():
         _store.drop(job.job_id)
         return denied
 
-    if request.headers.get("X-Swarmie-Source") == "mcp":
+    if _is_mcp():
         _record_mcp_start(job)
+        ai_traffic.count("mcp_review", ai_source=ai_traffic.client_name(request.headers.get("X-Swarmie-Client")))
 
     print(f"[{job.job_id}] creating background thread (n_agents={n_agents}, source={job.source})", flush=True)
     thread = threading.Thread(target=_run_pipeline_and_release, args=(job,), daemon=True)

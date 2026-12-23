@@ -12,7 +12,9 @@ const app = createApp(App)
 
 app.use(router)
 
-app.mount('#app')
+// Public pages ship with their HTML already in #app (scripts/prerender.mjs). Mounting
+// before the route's chunk has loaded would swap that content for a blank screen.
+router.isReady().catch(() => {}).then(() => app.mount('#app'))
 
 // Nothing non-essential runs until the user accepts analytics consent.
 let _analyticsOn = false

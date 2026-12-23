@@ -11,7 +11,7 @@
 
     <main class="doc">
       <h1 class="doc-title h-display">Privacy Policy</h1>
-      <p class="doc-meta">Last Updated: November 20, 2026</p>
+      <p class="doc-meta">Last Updated: December 23, 2026</p>
 
       <section>
         <h2>1. Introduction</h2>
@@ -76,6 +76,7 @@
       <section>
         <h2>4. Pitches and Uploaded Files</h2>
         <p>Uploaded PDF files are processed to extract text required for analysis.</p>
+        <p>If you give us a website link, we fetch that public page once and treat its text as your pitch. If you paste an AI chat, everything you paste is processed, so remove anything private first.</p>
         <p>Raw uploaded files are not retained after processing unless explicitly stated otherwise in a future product feature.</p>
         <p>While a review runs, and for up to one hour after so you can open your results, we hold your pitch, the panel’s reactions and your report on our servers. That copy is then deleted automatically.</p>
         <p>If you accept analytics, we also store your pitch text, the parsed pitch, the report and the reviewers' reactions in our database (Supabase). We use them to run and improve Swarmie, for example to check the quality of reports, and only in aggregate. We never sell or share your pitches, and we never publish them. Only the Swarmie backend can read this data, not other users. If you decline analytics, your pitch is not stored in this database.</p>
@@ -83,9 +84,9 @@
       </section>
 
       <section>
-        <h2>5. Using Swarmie from Claude (Connector)</h2>
-        <p>You can connect Swarmie to Claude, Anthropic's AI assistant, as a connector. Connecting requires signing in to your Swarmie account and approving access on our consent screen. Claude then receives an access token that lets it start reviews, read their results, and ask reviewers follow-up questions on your behalf, using your account and your review credits.</p>
-        <p><strong>What we receive.</strong> Only what Claude sends when it calls a Swarmie tool: the pitch text, the review type and panel size, and any follow-up questions to a reviewer. Claude writes these from your conversation, so they may be a summary or paraphrase of what you typed. We do not receive the rest of your Claude conversation, your other files or connected apps, or Claude's own replies. We also receive your account identity (from the access token) and standard request data such as IP address and timestamps.</p>
+        <h2>5. Using Swarmie from Claude and Other AI Apps (MCP)</h2>
+        <p>You can connect Swarmie to Claude, Anthropic's AI assistant, or to another app that supports MCP. This section says Claude, and applies to any such app. Connecting requires signing in to your Swarmie account and approving access on our consent screen. Claude then receives an access token that lets it start reviews, read their results, and ask reviewers follow-up questions on your behalf, using your account and your review credits.</p>
+        <p><strong>What we receive.</strong> Only what Claude sends when it calls a Swarmie tool: the pitch text, the review type and panel size, and any follow-up questions to a reviewer. Claude writes these from your conversation, so they may be a summary or paraphrase of what you typed. We do not receive the rest of your Claude conversation, your other files or connected apps, or Claude's own replies. We also receive your account identity (from the access token) and standard request data such as IP address, timestamps and which app made the call. We send Google Analytics an anonymous count of reviews per app, with nothing about you or your pitch.</p>
         <p><strong>What we store.</strong> Reviews started from Claude are stored like reviews on the website with analytics accepted: the pitch text, the parsed pitch, the report, the reviewers' reactions, and any follow-up chats, linked to your account and marked as started from Claude. We use this data to run the Service, to show you your results, and to improve review quality in aggregate. The connector itself is a pass-through and keeps no data of its own.</p>
         <p><strong>What we do not do.</strong> We do not sell or share connector data, publish your pitches, or use them to train AI models. Anthropic's handling of your Claude conversations is governed by Anthropic's own privacy policy, not this one.</p>
         <p><strong>Retention and control.</strong> Connector data is kept on the same terms as other review data (see Data Retention). You can disconnect at any time in Claude's connector settings, which stops further access; reviews already run stay stored until you ask us to delete them. To delete a review, email <a href="mailto:hpatadi07@gmail.com">hpatadi07@gmail.com</a> with its results link or the job ID shown in Claude.</p>
@@ -145,6 +146,7 @@
         <h2>10. Cookies and Analytics</h2>
         <p>We use essential technologies necessary for the operation of the Service.</p>
         <p>With your consent we use Google Analytics 4 (traffic sources, page views, feature usage), Microsoft Clarity (heatmaps and session recordings, with pitch text masked), and Vercel Web Analytics and Speed Insights (page views and performance). Visitors in the EU/EEA, UK and Switzerland are asked first, and these load only after "Accept all". Elsewhere they are on by default; turn them off anytime via "Cookie settings" in the footer.</p>
+        <p>For every visit, we also keep an anonymous count of arrivals from AI assistants (such as ChatGPT or Claude). When a request comes from one, our server sends Google Analytics two facts: which assistant, and which page was opened. It uses no cookie, and includes no IP address, device details or identifier for you.</p>
         <p>Where required by law, analytics, fingerprinting, and non-essential tracking technologies operate only after user consent.</p>
         <p>Users may withdraw consent at any time through browser controls or available consent settings.</p>
       </section>

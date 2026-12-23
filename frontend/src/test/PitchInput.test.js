@@ -46,8 +46,8 @@ describe('PitchInput — panel size note', () => {
     const router = makeRouter()
     await router.push('/new')
     const wrapper = mount(PitchInput, { global: { plugins: [router] } })
-    for (const n of [20, 500]) {
-      await wrapper.find('input[type="range"]').setValue(n)
+    for (const n of ['20', '500']) {
+      await wrapper.findAll('.size-presets button').find((b) => b.text() === n).trigger('click')
       expect(wrapper.find('.field-size .field-meta').text()).not.toMatch(/\$/)
     }
   })
@@ -100,19 +100,19 @@ describe('PitchInput — runHint', () => {
     })
   }
 
-  it('shows "agree to the terms first" when no content and no consent', async () => {
+  it('asks for something to review when empty', async () => {
     const router = makeRouter()
     const wrapper = await mountComp(router)
-    expect(wrapper.find('.actions-hint').text()).toBe('agree to the terms first')
+    expect(wrapper.find('.actions-hint').text()).toBe('paste something to review first')
   })
 
-  it('shows "fill the pitch first" when consent checked but pitch too short', async () => {
+  it('asks for more detail when consent checked but pitch too short', async () => {
     const router = makeRouter()
     const wrapper = await mountComp(router)
     await wrapper.find('textarea').setValue('Short')
     const checkbox = wrapper.find('input[type="checkbox"]')
     if (checkbox.exists()) await checkbox.setValue(true)
-    expect(wrapper.find('.actions-hint').text()).toBe('fill the pitch first')
+    expect(wrapper.find('.actions-hint').text()).toBe('add a little more detail')
   })
 
   it('shows agent count hint when canSubmit is true', async () => {
@@ -128,28 +128,26 @@ describe('PitchInput — runHint', () => {
   })
 })
 
-describe('PitchInput — hasSection checklist', () => {
-  async function mountComp(router) {
+describe('PitchInput — links and chats', () => {
+  async function submitDisabled(text) {
+    const router = makeRouter()
     await router.push('/new')
-    return mount(PitchInput, {
-      global: { plugins: [router] },
-    })
+    const wrapper = mount(PitchInput, { global: { plugins: [router] } })
+    await wrapper.find('textarea').setValue(text)
+    await wrapper.find('input[type="checkbox"]').setValue(true)
+    return { wrapper, disabled: wrapper.find('button[type="submit"]').attributes('disabled') !== undefined }
   }
 
-  it('check-item gets "done" class when its pattern matches the pitch', async () => {
-    const router = makeRouter()
-    const wrapper = await mountComp(router)
-    const pitch = 'PROBLEM: solving data silos\nPRODUCT: a unified API\nAUDIENCE: B2B SaaS\nPRICING: $49/seat\nCOMPETITORS: vs. Salesforce'
-    await wrapper.find('textarea').setValue(pitch)
-    const doneItems = wrapper.findAll('.check-item.done')
-    expect(doneItems.length).toBeGreaterThan(0)
+  it('accepts a bare website link', async () => {
+    const { wrapper, disabled } = await submitDisabled('acme.com')
+    expect(disabled).toBe(false)
+    expect(wrapper.find('.input-note').text()).toContain('read the text on this page')
   })
 
-  it('no check-item is done when pitch is empty', async () => {
-    const router = makeRouter()
-    const wrapper = await mountComp(router)
-    const doneItems = wrapper.findAll('.check-item.done')
-    expect(doneItems).toHaveLength(0)
+  it('asks for the messages when given a chat link', async () => {
+    const { wrapper, disabled } = await submitDisabled('https://chatgpt.com/share/abc-123')
+    expect(disabled).toBe(true)
+    expect(wrapper.find('.input-note').text()).toContain('Copy the messages')
   })
 })
 

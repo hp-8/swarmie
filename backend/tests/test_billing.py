@@ -63,6 +63,8 @@ def ledger(monkeypatch):
     monkeypatch.setattr(billing, "_rpc", fake.rpc)
     monkeypatch.setattr(billing, "user_from_token",
                         lambda tok: billing.User(id=tok, email=f"{tok}@x.test") if tok else None)
+    monkeypatch.setattr(billing, "grant_mcp_trial",
+                        lambda user: fake.rows.setdefault(f"mcp_trial:{user}", (user, 1)))
     monkeypatch.setattr(Config, "BILLING_ENABLED", True)
     return fake
 
@@ -348,11 +350,11 @@ def test_mcp_runs_are_recorded_server_side(ledger, monkeypatch, header, expected
     assert writes == expected
 
 
-def test_mcp_free_size_validate_still_costs_a_credit(ledger, monkeypatch):
+def test_mcp_review_needs_an_account(ledger, monkeypatch):
     _no_pipeline(monkeypatch)
     resp = _client().post("/api/roast", json={"pitch": "An invoicing tool for freelance designers that chases late payments", "n_agents": 20},
                           headers={"X-Swarmie-Source": "mcp"})
-    assert resp.status_code == 401  # free-size Validate, but connector runs need an account + credit
+    assert resp.status_code == 401  # even the free first review
 
 
 def test_mcp_locked_while_billing_off(monkeypatch):
@@ -361,3 +363,80 @@ def test_mcp_locked_while_billing_off(monkeypatch):
     resp = _client().post("/api/roast", json={"pitch": "An invoicing tool for freelance designers that chases late payments", "n_agents": 20},
                           headers={"X-Swarmie-Source": "mcp"})
     assert resp.status_code == 402
+
+
+def _mcp(client, user="u9", **body):
+    payload = {"pitch": "An invoicing tool for freelance designers that chases late payments", "n_agents": 20, **body}
+    return client.post("/api/roast", json=payload,
+                       headers={"X-Swarmie-Source": "mcp", "Authorization": f"Bearer {user}"})
+
+
+@pytest.fixture
+def quiet_mcp(ledger, monkeypatch):
+    _no_pipeline(monkeypatch)
+    monkeypatch.setattr(roast_api, "_record_mcp_start", lambda job: None)
+    return ledger
+
+
+def test_first_small_mcp_review_is_free_once(quiet_mcp):
+    client = _client()
+    assert _mcp(client).status_code == 202
+    second = _mcp(client)
+    assert second.status_code == 402
+    assert "Packs start at" in second.get_json()["error"]
+
+
+@pytest.mark.parametrize("body", [{"n_agents": 100}, {"swarm_type": "investor"}])
+def test_mcp_trial_does_not_cover_paid_reviews(quiet_mcp, body):
+    assert _mcp(_client(), **body).status_code == 402
+    assert "mcp_trial:u9" not in quiet_mcp.rows
+
+
+def test_trial_grant_is_idempotent_by_ref(monkeypatch):
+    sent = {}
+
+    class _Ok:
+        def raise_for_status(self): pass
+
+    monkeypatch.setattr(billing, "_svc_headers", dict)
+    monkeypatch.setattr(billing.httpx, "post", lambda url, **kw: sent.update(kw) or _Ok())
+    billing.grant_mcp_trial("u1")
+    assert sent["params"] == {"on_conflict": "ref"}
+    assert "ignore-duplicates" in sent["headers"]["Prefer"]
+    assert sent["json"]["ref"] == "mcp_trial:u1"
+
+
+def test_mcp_rate_limit_is_per_user_not_per_server(quiet_mcp, monkeypatch):
+    monkeypatch.setattr(Config, "RATE_LIMIT_ROAST", "1 per hour")
+
+    class _C(Config):
+        TESTING = True
+        RATELIMIT_ENABLED = True
+    app = create_app(_C)
+    from app.extensions import limiter
+    limiter.reset()
+    try:
+        client = app.test_client()
+        assert _mcp(client, user="a").status_code == 202
+        assert _mcp(client, user="b").status_code == 202
+        assert _mcp(client, user="a").status_code == 429
+    finally:
+        limiter.reset()
+
+
+# ---------------------------------------------------------------- links
+
+def test_website_link_is_read_before_the_run(ledger, monkeypatch):
+    _no_pipeline(monkeypatch)
+    jobs = []
+    real = roast_api._new_job
+    monkeypatch.setattr(roast_api, "_new_job", lambda **kw: jobs.append(kw) or real(**kw))
+    monkeypatch.setattr(roast_api, "read_link", lambda url, note: f"copy from {url}")
+    assert post(_client(), pitch="acme.com").status_code == 202
+    assert (jobs[0]["pitch_text"], jobs[0]["source"]) == ("copy from https://acme.com", "link")
+
+
+def test_unreadable_link_is_a_clear_422(ledger):
+    resp = post(_client(), pitch="https://chatgpt.com/share/abc")
+    assert resp.status_code == 422
+    assert "paste them here" in resp.get_json()["error"]

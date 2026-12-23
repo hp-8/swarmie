@@ -118,6 +118,10 @@ class Config:
     # (its pipeline thread died with the worker). Guards against "stuck running".
     ROAST_STALE_SECONDS = int(os.environ.get("ROAST_STALE_SECONDS", "180"))
 
+    # --- Anonymous AI traffic counts (services/ai_traffic.py). Off until the secret is set. ---
+    GA_ID = os.environ.get("GA_ID", "G-7X7E1L8EEL")
+    GA_API_SECRET = os.environ.get("GA_API_SECRET", "")
+
     # --- API hardening (public launch) ---
     # Browser origins allowed to call /api/* (comma-separated env CORS_ORIGINS).
     CORS_ORIGINS = _csv("CORS_ORIGINS", "https://swarmie.harshpatadia.com,https://swarmie.vercel.app,http://localhost:3000")
