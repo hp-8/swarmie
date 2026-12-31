@@ -17,7 +17,7 @@
 
     <div class="board">
       <section class="cell cell-rec" aria-labelledby="rec-title">
-        <h1 id="rec-title" class="rec-verdict" :class="verdict.cls">{{ recTitle }}</h1>
+        <component :is="report.outlook ? 'h2' : 'h1'" id="rec-title" class="rec-verdict" :class="verdict.cls">{{ recTitle }}</component>
         <p v-if="report.verdict_reason" class="rec-reason">{{ report.verdict_reason }}</p>
         <p v-if="report.confidence_reason" class="rec-conf">{{ report.confidence_reason }}</p>
         <div v-if="working.length" id="working" class="working">
@@ -91,7 +91,7 @@
           </ul>
         </figure>
 
-        <figure v-if="segments.length" class="cell-ex">
+        <figure v-if="segments.length && !report.outlook" class="cell-ex">
           <figcaption>{{ capitalize(copy.segments) }}</figcaption>
           <ul class="bars">
             <li v-for="s in segments" :key="s.name">
@@ -150,6 +150,8 @@ const confidenceLabel = computed(() => ({ low: 'Low', med: 'Medium', high: 'High
 const actions = computed(() => props.report.action_split || {})
 const spokeCount = computed(() => (actions.value.comment || 0) + (actions.value.post || 0))
 const panelLine = computed(() => {
+  const o = props.report.outlook
+  if (o) return `${o.people} modelled · ${props.reactionCount || spokeCount.value} asked directly`
   const total = props.reactionCount || Object.values(actions.value).reduce((a, b) => a + b, 0)
   return `${total} reviewers · ${spokeCount.value} spoke · ${Math.round(props.report.silent_share_pct || 0)}% scrolled past`
 })
@@ -243,7 +245,7 @@ async function copyAnchor(id) {
 .cell-voices { grid-column: 1 / -1; }
 
 /* Recommendation */
-.rec-verdict {
+.cell .rec-verdict {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;

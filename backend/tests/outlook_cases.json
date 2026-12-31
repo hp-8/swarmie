@@ -1,0 +1,332 @@
+[
+ {
+  "n": 20,
+  "levers": {
+   "price": 9,
+   "buyer": "user",
+   "proof": 1
+  },
+  "result": {
+   "notice": 20,
+   "get": 19,
+   "want": 13,
+   "buy": 1,
+   "lost": {
+    "get": 1,
+    "want": 6,
+    "price": 0,
+    "buyer": 10,
+    "proof": 2
+   },
+   "worst": "buyer"
+  }
+ },
+ {
+  "n": 20,
+  "levers": {
+   "price": 25,
+   "buyer": "user",
+   "proof": 1
+  },
+  "result": {
+   "notice": 20,
+   "get": 19,
+   "want": 13,
+   "buy": 0,
+   "lost": {
+    "get": 1,
+    "want": 6,
+    "price": 3,
+    "buyer": 10,
+    "proof": 0
+   },
+   "worst": "buyer"
+  }
+ },
+ {
+  "n": 20,
+  "levers": {
+   "price": 9,
+   "buyer": "user",
+   "proof": 0
+  },
+  "result": {
+   "notice": 20,
+   "get": 19,
+   "want": 13,
+   "buy": 0,
+   "lost": {
+    "get": 1,
+    "want": 6,
+    "price": 0,
+    "buyer": 10,
+    "proof": 3
+   },
+   "worst": "buyer"
+  }
+ },
+ {
+  "n": 20,
+  "levers": {
+   "price": 120,
+   "buyer": "org",
+   "proof": 1
+  },
+  "result": {
+   "notice": 20,
+   "get": 19,
+   "want": 13,
+   "buy": 3,
+   "lost": {
+    "get": 1,
+    "want": 6,
+    "price": 2,
+    "buyer": 2,
+    "proof": 6
+   },
+   "worst": "want"
+  }
+ },
+ {
+  "n": 20,
+  "levers": {
+   "price": 300,
+   "buyer": "org",
+   "proof": 2
+  },
+  "result": {
+   "notice": 20,
+   "get": 19,
+   "want": 13,
+   "buy": 1,
+   "lost": {
+    "get": 1,
+    "want": 6,
+    "price": 10,
+    "buyer": 2,
+    "proof": 0
+   },
+   "worst": "price"
+  }
+ },
+ {
+  "n": 100,
+  "levers": {
+   "price": 9,
+   "buyer": "user",
+   "proof": 1
+  },
+  "result": {
+   "notice": 100,
+   "get": 97,
+   "want": 69,
+   "buy": 9,
+   "lost": {
+    "get": 3,
+    "want": 28,
+    "price": 0,
+    "buyer": 52,
+    "proof": 8
+   },
+   "worst": "buyer"
+  }
+ },
+ {
+  "n": 100,
+  "levers": {
+   "price": 25,
+   "buyer": "user",
+   "proof": 1
+  },
+  "result": {
+   "notice": 100,
+   "get": 97,
+   "want": 69,
+   "buy": 2,
+   "lost": {
+    "get": 3,
+    "want": 28,
+    "price": 13,
+    "buyer": 52,
+    "proof": 2
+   },
+   "worst": "buyer"
+  }
+ },
+ {
+  "n": 100,
+  "levers": {
+   "price": 9,
+   "buyer": "user",
+   "proof": 0
+  },
+  "result": {
+   "notice": 100,
+   "get": 97,
+   "want": 69,
+   "buy": 1,
+   "lost": {
+    "get": 3,
+    "want": 28,
+    "price": 0,
+    "buyer": 52,
+    "proof": 16
+   },
+   "worst": "buyer"
+  }
+ },
+ {
+  "n": 100,
+  "levers": {
+   "price": 120,
+   "buyer": "org",
+   "proof": 1
+  },
+  "result": {
+   "notice": 100,
+   "get": 97,
+   "want": 69,
+   "buy": 22,
+   "lost": {
+    "get": 3,
+    "want": 28,
+    "price": 6,
+    "buyer": 9,
+    "proof": 32
+   },
+   "worst": "proof"
+  }
+ },
+ {
+  "n": 100,
+  "levers": {
+   "price": 300,
+   "buyer": "org",
+   "proof": 2
+  },
+  "result": {
+   "notice": 100,
+   "get": 97,
+   "want": 69,
+   "buy": 3,
+   "lost": {
+    "get": 3,
+    "want": 28,
+    "price": 55,
+    "buyer": 9,
+    "proof": 2
+   },
+   "worst": "price"
+  }
+ },
+ {
+  "n": 500,
+  "levers": {
+   "price": 9,
+   "buyer": "user",
+   "proof": 1
+  },
+  "result": {
+   "notice": 500,
+   "get": 487,
+   "want": 341,
+   "buy": 35,
+   "lost": {
+    "get": 13,
+    "want": 146,
+    "price": 6,
+    "buyer": 254,
+    "proof": 46
+   },
+   "worst": "buyer"
+  }
+ },
+ {
+  "n": 500,
+  "levers": {
+   "price": 25,
+   "buyer": "user",
+   "proof": 1
+  },
+  "result": {
+   "notice": 500,
+   "get": 487,
+   "want": 341,
+   "buy": 0,
+   "lost": {
+    "get": 13,
+    "want": 146,
+    "price": 70,
+    "buyer": 254,
+    "proof": 17
+   },
+   "worst": "buyer"
+  }
+ },
+ {
+  "n": 500,
+  "levers": {
+   "price": 9,
+   "buyer": "user",
+   "proof": 0
+  },
+  "result": {
+   "notice": 500,
+   "get": 487,
+   "want": 341,
+   "buy": 7,
+   "lost": {
+    "get": 13,
+    "want": 146,
+    "price": 6,
+    "buyer": 254,
+    "proof": 74
+   },
+   "worst": "buyer"
+  }
+ },
+ {
+  "n": 500,
+  "levers": {
+   "price": 120,
+   "buyer": "org",
+   "proof": 1
+  },
+  "result": {
+   "notice": 500,
+   "get": 487,
+   "want": 341,
+   "buy": 101,
+   "lost": {
+    "get": 13,
+    "want": 146,
+    "price": 22,
+    "buyer": 52,
+    "proof": 166
+   },
+   "worst": "proof"
+  }
+ },
+ {
+  "n": 500,
+  "levers": {
+   "price": 300,
+   "buyer": "org",
+   "proof": 2
+  },
+  "result": {
+   "notice": 500,
+   "get": 487,
+   "want": 341,
+   "buy": 20,
+   "lost": {
+    "get": 13,
+    "want": 146,
+    "price": 267,
+    "buyer": 52,
+    "proof": 2
+   },
+   "worst": "price"
+  }
+ }
+]

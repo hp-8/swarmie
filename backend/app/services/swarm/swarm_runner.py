@@ -49,6 +49,8 @@ class AgentReaction:
     # Why a sampled ignore was scrolled past (empty for silent ignores / speakers).
     ignore_reason: str = ""
     ignore_reason_category: str = ""  # one of _IGNORE_CATEGORIES
+    # First thing that would stop them paying (outlook voices only; see outlook.py).
+    stops_at: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -140,6 +142,7 @@ class SwarmRunner:
     """
 
     REACTION_SYSTEM = _REACTION_SYSTEM
+    _sample = staticmethod(_sample_concrete_agents)
     IGNORE_SYSTEM = _IGNORE_SYSTEM
     IGNORE_CATEGORIES = _IGNORE_CATEGORIES
     DEFAULT_IGNORE_CATEGORY = "dont_care"
@@ -211,7 +214,7 @@ class SwarmRunner:
         n_agents = n_agents or Config.ROAST_AGENT_COUNT
         concurrency = concurrency or Config.ROAST_CONCURRENCY
 
-        concrete = _sample_concrete_agents(archetypes, n_agents)
+        concrete = self._sample(archetypes, n_agents)
 
         # Step 1 (free): roll dice for each agent's action.
         rolled: list[tuple[str, Archetype, str]] = [
@@ -335,6 +338,7 @@ class SwarmRunner:
                     text=str(data.get("text", "")).strip(),
                     objections=[str(o).strip() for o in data.get("objections", []) if str(o).strip()],
                     sentiment=float(data.get("sentiment", 0.0)),
+                    stops_at=str(data.get("stops_at", "")).strip().lower(),
                 )
             except Exception as exc:
                 logger.warning(f"reaction failed for {agent_id}/{arch.id}: {exc}")

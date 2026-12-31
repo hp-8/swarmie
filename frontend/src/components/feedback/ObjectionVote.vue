@@ -118,7 +118,7 @@ async function castVote(v) {
 /* active vote state */
 .ov-btn.active {
   border-color: var(--accent, #e05a2b);
-  background: var(--ink);
+  background: var(--accent);
   color: var(--paper);
 }
 

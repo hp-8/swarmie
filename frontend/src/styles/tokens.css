@@ -1,50 +1,51 @@
-/* Swarmie · world: investment committee memo (2026-11-10)
- * paper: white bond · ink: near-black · slate secondary · red reserved for risk
- * display: Source Serif 4 · body: Public Sans · mono: JetBrains Mono (data only)
- * Token NAMES are kept from the retired midnight theme so every surface reskins
- * from here; --accent is now ink (actions), not a color.
+/* Swarmie · world: a hundred threads, one per person (2026-12-31)
+ * white page, deep teal for what goes on, one coral for where people stop.
+ * One typeface, Hanken Grotesk. --accent is the action colour; --hot is only ever a loss.
  */
 
 :root {
   /* paper / surface */
   --paper:    oklch(100% 0 0);
-  --paper-2:  oklch(97.6% 0.003 250);
-  --paper-3:  oklch(95.8% 0.004 250);
-  --paper-4:  oklch(92.6% 0.006 250);
-  --rule:     oklch(90.8% 0.006 250);
-  --rule-2:   oklch(82% 0.010 250);
+  --paper-2:  oklch(98% 0.006 185);
+  --paper-3:  oklch(96% 0.010 185);
+  --paper-4:  oklch(92.5% 0.014 185);
+  --rule:     oklch(90.5% 0.012 185);
+  --rule-2:   oklch(80% 0.018 185);
 
   /* ink */
-  --ink:      oklch(20% 0.008 250);
-  --ink-2:    oklch(34% 0.012 250);
-  --ink-3:    oklch(48% 0.016 250);   /* slate, >=4.5:1 on paper */
-  --ink-4:    oklch(55% 0.016 250);
+  --ink:      oklch(23% 0.020 185);
+  --ink-2:    oklch(36% 0.022 185);
+  --ink-3:    oklch(47% 0.022 185);   /* slate, >=4.5:1 on paper */
+  --ink-4:    oklch(54% 0.022 185);
 
-  /* actions: ink, not a hue */
-  --accent:        oklch(20% 0.008 250);
-  --accent-bright: oklch(20% 0.008 250);
-  --accent-soft:   oklch(20% 0.008 250 / 0.06);
+  /* actions: teal */
+  --accent:        oklch(43% 0.072 186);
+  --accent-bright: oklch(37% 0.066 186);
+  --accent-soft:   oklch(43% 0.072 186 / 0.08);
 
-  --live:     oklch(52% 0.120 155);       /* positive: ledger green */
+  --live:     oklch(48% 0.085 170);       /* positive: ledger green */
   --live-soft:oklch(52% 0.120 155 / 0.10);
 
-  --warn:     oklch(51% 0.190 25);        /* risk red: flags only */
-  --warn-soft:oklch(51% 0.190 25 / 0.07);
-  --warn-hl:  oklch(62% 0.200 25 / 0.20);  /* red highlight behind ink text (risk labels, bad verdicts) */
+  --warn:     oklch(54% 0.170 33);        /* risk red: flags only */
+  --warn-soft:oklch(54% 0.170 33 / 0.08);
+  --warn-hl:  oklch(70% 0.150 35 / 0.24);  /* red highlight behind ink text (risk labels, bad verdicts) */
 
-  --info:     oklch(50% 0.110 250);       /* slate blue */
-  --info-soft:oklch(50% 0.110 250 / 0.08);
+  --hot:      oklch(56% 0.170 35);        /* threads that stop: never decoration */
+  --thread-off: oklch(80% 0.020 185);
+
+  --info:     oklch(43% 0.072 186);       /* slate blue */
+  --info-soft:oklch(43% 0.072 186 / 0.08);
 
   /* fonts */
-  --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-body:    'Public Sans', -apple-system, system-ui, sans-serif;
+  --font-display: 'Hanken Grotesk', -apple-system, system-ui, sans-serif;
+  --font-body:    'Hanken Grotesk', -apple-system, system-ui, sans-serif;
   --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* type scale */
-  --text-xs:        11px;
-  --text-sm:        13px;
-  --text-base:      15px;
-  --text-md:        17px;
+  --text-xs:        13px;
+  --text-sm:        14px;
+  --text-base:      16px;
+  --text-md:        18px;
   --text-lg:        20px;
   --text-xl:        24px;
   --text-2xl:       32px;
@@ -82,7 +83,7 @@
   --dur-slow: 480ms;
 
   /* focus ring (≥3:1 contrast against paper) */
-  --focus: oklch(50% 0.110 250);
+  --focus: oklch(43% 0.072 186);
 
   /* page constraints */
   --max-content: 1180px;

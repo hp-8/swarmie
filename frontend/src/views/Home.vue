@@ -4,84 +4,42 @@
 
     <main>
       <section class="hero">
-        <div class="hero-copy">
-          <h1 class="hero-title">Find the problem you can't see yet.</h1>
-          <p class="hero-lede">
-            A panel of AI reviewers reads your startup and responds. You get a short memo: what works,
-            the risks you missed, and what to test this week.
-          </p>
+        <h1 class="hero-title">See where your idea could go.</h1>
+        <p class="hero-lede">
+          Swarmie works out who would want it, who would buy it and what stops everyone else.
+          Then you change the price or the buyer and watch what happens.
+        </p>
 
-          <form class="quick" @submit.prevent="startDraft">
-            <label for="quick-pitch" class="quick-label">Your website, a chat, or your pitch</label>
-            <textarea
-              id="quick-pitch"
-              v-model="draft"
-              class="quick-input"
-              rows="4"
-              data-clarity-mask="true"
-              placeholder="Paste your website link, a ChatGPT or Claude chat, or a few sentences about what you're building."
-            ></textarea>
-            <div class="quick-row">
-              <button type="submit" class="btn">Convene the panel</button>
-              <span class="quick-meta">Free, no signup, about a minute</span>
-            </div>
-          </form>
-          <p class="disclose">
-            Reviewers are AI agents, not real users.
-            <AiDisclosure variant="text" label="How this works" />
-          </p>
-        </div>
-
-        <figure id="memo" class="sample" aria-label="Sample decision memo">
-          <figcaption class="sample-cap">Sample memo. Synthetic panel, illustrative pitch.</figcaption>
-          <div class="sample-sheet">
-            <dl class="s-fields">
-              <div><dt>To</dt><dd>Founder, GradeLoop</dd></div>
-              <div><dt>Re</dt><dd>AI grading for handwritten worksheets</dd></div>
-              <div><dt>Panel</dt><dd>100 reviewers · 61 spoke</dd></div>
-            </dl>
-            <p class="s-rec">Sharpen the positioning.</p>
-            <p class="s-reason">Real pull from teachers, but the panel never heard from the people who pay.</p>
-            <div class="s-finding">
-              <p class="s-title"><span class="s-flag">Risk</span>The user is not the buyer.</p>
-              <p class="s-line"><strong>Easy to miss because</strong> every positive reaction came from teachers; administrators were 4 of 100 reviewers.</p>
-            </div>
-            <p class="s-action"><strong>This week.</strong> Rewrite the first line for the buyer (admins, not teachers), name the budget it comes from, and re-run.</p>
-          </div>
-        </figure>
+        <form class="quick" @submit.prevent="startDraft">
+          <label for="quick-pitch" class="sr-only">Your website, a chat, or your pitch</label>
+          <textarea
+            id="quick-pitch"
+            v-model="draft"
+            class="quick-input"
+            rows="2"
+            data-clarity-mask="true"
+            placeholder="Paste your website link, a ChatGPT or Claude chat, or a few sentences."
+          ></textarea>
+          <button type="submit" class="btn">Show me</button>
+        </form>
+        <p class="disclose">
+          Free, no signup, about a minute. Reviewers are AI, not real users.
+          <AiDisclosure variant="text" label="How this works" />
+        </p>
       </section>
 
-      <section class="how" aria-labelledby="how-title">
-        <h2 id="how-title" class="sec-title">How a review works</h2>
-        <ol class="steps">
-          <li>
-            <span class="step-num">1</span>
-            <h3 class="step-title">Paste what you have</h3>
-            <p class="step-copy">Your website link, a chat where you worked on the idea, or a few sentences.</p>
-          </li>
-          <li>
-            <span class="step-num">2</span>
-            <h3 class="step-title">The panel responds</h3>
-            <p class="step-copy">Skeptics, fans and lurkers comment, upvote or scroll past, and say why.</p>
-          </li>
-          <li>
-            <span class="step-num">3</span>
-            <h3 class="step-title">Read the memo</h3>
-            <p class="step-copy">A recommendation, the risks, and the questions to ask real people next.</p>
-          </li>
-        </ol>
-        <p class="mcp-line">Already talking it through with an AI? <router-link to="/mcp">Run the panel from Claude or ChatGPT</router-link>.</p>
+      <section id="sample" class="demo" aria-label="A sample outlook you can try">
+        <OutlookView :outlook="sample" subject="Try it on a sample idea: AI grading for worksheets" tag="h2" />
       </section>
 
-      <section class="archive-strip" aria-labelledby="archive-title">
-        <div class="strip-head">
-          <h2 id="archive-title" class="sec-title">From the memo archive</h2>
-          <p class="strip-lede">Famous pitches, through the same panel.</p>
-          <router-link to="/roasts" class="strip-all">See all {{ archive.length }} memos</router-link>
-        </div>
-        <div class="strip-row">
-          <MemoArchiveCard v-for="r in archive.slice(0, 4)" :key="r.slug" :memo="r" variant="compact" />
-        </div>
+      <section class="built" aria-labelledby="built-title">
+        <h2 id="built-title" class="sec-title">What’s behind the picture</h2>
+        <dl>
+          <div><dt>People, not averages</dt><dd>Up to 30 kinds of people per idea: users, buyers, the ones who can say no, and the ones who don’t care. Each has a budget, habits and a personality.</dd></div>
+          <div><dt>How people really decide</dt><dd>{{ library.behaviours.length }} findings from published research, each with its source and how solid it is. One is in the maths: people overstate what they’d pay by 21% on average, so we correct for it.</dd></div>
+          <div><dt>Companies that hit the same wall</dt><dd>{{ library.cases.length }} real cases, in pairs: one that stopped there and one that got past it. They were chosen and sourced in advance, so a review can’t invent one.</dd></div>
+        </dl>
+        <p class="mcp-line">Already talking it through with an AI? <router-link to="/mcp">Run Swarmie from Claude or ChatGPT</router-link>.</p>
       </section>
 
       <section id="pricing" class="pricing" aria-labelledby="pricing-title">
@@ -90,7 +48,7 @@
         </div>
 
         <div class="rate-card">
-          <p class="pricing-note">Small reviews are free. A credit gets you one full review, with up to 500 reviewers.</p>
+          <p class="pricing-note">Small reviews are free. A credit gets you one full review.</p>
           <div
             v-for="(plan, i) in PLANS"
             :key="plan.key"
@@ -150,10 +108,11 @@ import { useRouter } from 'vue-router'
 import AiDisclosure from '../components/AiDisclosure.vue'
 import SiteNav from '../components/marketing/SiteNav.vue'
 import SiteFooter from '../components/marketing/SiteFooter.vue'
-import MemoArchiveCard from '../components/marketing/MemoArchiveCard.vue'
+import OutlookView from '../components/swarm/OutlookView.vue'
 import { BILLING_ENABLED, session } from '../lib/account'
 import { buyPack } from '../api/billing'
-import data from '../data/famousRoasts.json'
+import library from '../data/library.json'
+import sample from '../data/sampleOutlook.json'
 
 const router = useRouter()
 const draft = ref('')
@@ -170,7 +129,6 @@ async function buy(pack) {
     router.push({ path: '/account', query: { buy: pack } })
   }
 }
-const archive = data.roasts
 
 // Plans shown on the rate card. Pack prices are launch prices: `regular` is the
 // price they move to after launch (state it only if you will actually charge it).
@@ -186,7 +144,8 @@ const PLANS = [
 
 // What each plan includes, one cell per plan above. true = included, false = not.
 const RATE_ROWS = [
-  { label: 'Panel size', cells: ['20 reviewers', 'Up to 500', 'Up to 500', 'Up to 500'] },
+  { label: 'People modelled', cells: ['100', '500', '500', '500'] },
+  { label: 'Asked in their own words', cells: ['8', '20', '20', '20'] },
   { label: 'Investor and Launch reviews, deck upload', cells: [false, true, true, true] },
   { label: 'PDF export and share card', cells: [false, true, true, true] },
 ]
@@ -206,99 +165,45 @@ function startDraft() {
   display: inline-flex; align-items: center; justify-content: center;
   font: inherit; font-weight: 700; font-size: var(--text-base);
   padding: 13px 20px; border: 1px solid var(--ink); border-radius: var(--radius-sm);
-  background: var(--ink); color: var(--paper); cursor: pointer; white-space: nowrap;
+  background: var(--accent); color: var(--paper); cursor: pointer; white-space: nowrap;
   transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
-.btn:hover { background: var(--ink-2); }
+.btn:hover { background: var(--accent-bright); }
 .btn:active { transform: translateY(1px); }
 
 /* Hero: offer + working form beside a real-shaped memo */
-.hero {
-  max-width: 1200px; margin: 0 auto;
-  padding: var(--space-9) var(--space-6) var(--space-8);
-  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--space-8);
-  align-items: start;
-}
-.hero-title {
-  margin: 0;
-  font-family: var(--font-display); font-weight: 600;
-  font-size: clamp(42px, 5.4vw, 76px); line-height: 1.02; letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-.hero-lede { margin: var(--space-5) 0 0; font-size: var(--text-md); line-height: 1.6; color: var(--ink-2); max-width: 54ch; }
-
-.quick { margin-top: var(--space-6); display: grid; gap: var(--space-2); max-width: 560px; }
-.quick-label { font-size: var(--text-sm); font-weight: 700; }
-.quick-input {
-  width: 100%; resize: vertical; padding: var(--space-3) var(--space-4);
-  font: inherit; line-height: 1.55; color: var(--ink);
-  background: var(--paper); border: 1px solid var(--rule-2); border-radius: var(--radius-sm);
-}
+.hero { max-width: 1200px; margin: 0 auto; padding: var(--space-8) var(--space-6) var(--space-6); }
+.hero-title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(42px, 7vw, 92px); line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
+.hero-lede { margin: var(--space-5) 0 0; font-size: var(--text-lg); line-height: 1.5; color: var(--ink-2); max-width: 56ch; }
+.quick { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3); max-width: 760px; }
+.quick-input { flex: 1 1 320px; min-width: 0; resize: vertical; padding: var(--space-3) var(--space-4); font: inherit; line-height: 1.5; color: var(--ink); background: var(--paper); border: 1px solid var(--rule-2); border-radius: var(--radius-md); }
 .quick-input:hover { border-color: var(--ink-4); }
-.quick-input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px oklch(50% 0.11 250 / 0.15); }
-.quick-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin-top: var(--space-1); }
-.quick-meta { font-size: var(--text-sm); color: var(--ink-3); }
-.disclose { margin: var(--space-4) 0 0; font-size: var(--text-sm); color: var(--ink-3); }
+.quick-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.quick .btn { min-height: 52px; }
+.disclose { margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--ink-3); }
 
-.sample { margin: 0; }
-.sample-cap { font-size: var(--text-sm); color: var(--ink-3); margin-bottom: var(--space-2); }
-.sample-sheet {
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  box-shadow: 0 30px 60px -40px oklch(20% 0.02 250 / 0.45), 0 2px 6px -4px oklch(20% 0.02 250 / 0.2);
-  padding: var(--space-6) var(--space-6) var(--space-5);
-  transform: rotate(0.6deg);
-  animation: lay 700ms var(--ease-out) both;
-}
-@keyframes lay { from { opacity: 0; transform: rotate(2deg) translateY(14px); } to { opacity: 1; transform: rotate(0.6deg); } }
-.s-fields { margin: 0; display: grid; gap: var(--space-1); padding-bottom: var(--space-4); border-bottom: 2px solid var(--ink); }
-.s-fields > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-3); font-size: var(--text-sm); }
-.s-fields dt { color: var(--ink-3); }
-.s-fields dd { margin: 0; font-weight: 600; }
-.s-rec { margin: var(--space-5) 0 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.08; letter-spacing: -0.015em; }
-.s-reason { margin: var(--space-2) 0 0; font-family: var(--font-display); font-size: var(--text-md); line-height: 1.5; color: var(--ink-2); }
-.s-finding { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--rule); }
-.s-title { margin: 0; font-weight: 600; }
-.s-flag { margin-right: var(--space-2); font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); background: var(--warn-hl); padding: 0.1em 0.45em; border-radius: 3px; vertical-align: 0.1em; }
-.s-line { margin: var(--space-1) 0 0; font-size: var(--text-sm); line-height: 1.55; color: var(--ink-2); }
-.s-action { margin: var(--space-5) 0 0; padding: var(--space-3) var(--space-4); background: var(--paper-2); border-top: 1px solid var(--rule-2); font-size: var(--text-sm); line-height: 1.55; }
+.demo { background: var(--paper-2); border-block: 1px solid var(--rule); padding-block: var(--space-6); }
 
-/* Sections */
-.how { max-width: 1200px; margin: 0 auto; padding: var(--space-8) var(--space-6); border-top: 1px solid var(--rule); }
-.sec-title { margin: 0; font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.015em; }
-
-.steps { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); }
-.steps li { padding: var(--space-5) var(--space-5) 0 0; }
-.steps li + li { padding-left: var(--space-5); border-left: 1px solid var(--rule); }
-.step-num { font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.step-title { margin: var(--space-2) 0 0; font-size: var(--text-md); font-weight: 700; }
-.step-copy { margin: var(--space-2) 0 0; line-height: 1.6; color: var(--ink-2); max-width: 40ch; }
-
-
+.built { max-width: 1200px; margin: 0 auto; padding: var(--space-9) var(--space-6); }
+.sec-title { margin: 0; font-size: clamp(28px, 3.4vw, 44px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+.built dl { margin: var(--space-6) 0 0; border-top: 2px solid var(--ink); }
+.built dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-2) var(--space-6); padding: var(--space-5) 0; border-bottom: 1px solid var(--rule); }
+.built dt { font-size: var(--text-lg); font-weight: 600; letter-spacing: -0.01em; }
+.built dd { margin: 0; line-height: 1.6; color: var(--ink-2); max-width: 62ch; }
 .mcp-line { margin: var(--space-6) 0 0; color: var(--ink-2); }
 .mcp-line a, .founder a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.founder { max-width: 1320px; margin: 0 auto; padding: 0 var(--space-6) var(--space-8); color: var(--ink-2); }
+.founder { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-6) var(--space-8); color: var(--ink-2); }
 
-@media (max-width: 1024px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); padding-top: var(--space-8); }
-  .sample { max-width: 620px; }
-}
 @media (max-width: 767px) {
-  .hero { padding: var(--space-7) var(--space-4) var(--space-7); }
-  .sample-sheet { transform: none; animation: none; padding: var(--space-5) var(--space-4); }
-  .how, .founder { padding-inline: var(--space-4); }
-  .steps { grid-template-columns: minmax(0, 1fr); }
-  .steps li, .steps li + li { padding: var(--space-4) 0; border-left: 0; border-bottom: 1px solid var(--rule); }
+  .hero { padding: var(--space-7) var(--space-4) var(--space-5); }
+  .built, .founder { padding-inline: var(--space-4); }
+  .built { padding-block: var(--space-8); }
+  .built dl > div { grid-template-columns: minmax(0, 1fr); }
+  .quick .btn { width: 100%; }
 }
-/* Archive strip */
-.archive-strip { max-width: 1320px; margin: 0 auto; padding: var(--space-8) var(--space-6); border-top: 1px solid var(--rule); }
-.strip-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-5); }
-.strip-lede { margin: 0; color: var(--ink-3); font-size: var(--text-sm); }
-.strip-all { font-size: var(--text-sm); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.strip-row { margin-top: var(--space-6); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); }
 
 /* Pricing: a rate card */
-.pricing { max-width: 1320px; margin: 0 auto; padding: var(--space-9) var(--space-6); border-top: 1px solid var(--rule); }
+.pricing { max-width: 1200px; margin: 0 auto; padding: var(--space-9) var(--space-6); border-top: 1px solid var(--rule); }
 .pricing-title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(36px, 4.4vw, 60px); line-height: 1.02; letter-spacing: -0.025em; }
 .pricing-note { grid-column: 1; grid-row: 1; align-self: end; margin: 0; padding: var(--space-6) var(--space-5); font-size: var(--text-sm); color: var(--ink-2); line-height: 1.6; }
 
@@ -311,7 +216,7 @@ function startDraft() {
   box-shadow: 0 30px 60px -44px oklch(20% 0.02 250 / 0.5);
 }
 .rate { grid-row: 1; padding: var(--space-6) var(--space-5); display: flex; flex-direction: column; border-left: 1px solid var(--rule); }
-.rate-hero { background: var(--ink); color: var(--paper); border-left-color: var(--ink); }
+.rate-hero { background: var(--accent); color: var(--paper); border-left-color: var(--ink); }
 .rate-name { margin: 0; font-size: var(--text-sm); font-weight: 700; }
 .rate-qty { overflow-wrap: anywhere; margin: var(--space-4) 0 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(44px, 4.4vw, 64px); line-height: 0.95; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
 /* Words ("Unlimited") at number size overflow the column; keep the same line box so units still align. */
@@ -333,11 +238,11 @@ function startDraft() {
   font-weight: 700;
   padding: 11px 14px;
   border-radius: var(--radius-sm);
-  background: var(--ink);
+  background: var(--accent);
   color: var(--paper);
   transition: background var(--dur-fast) var(--ease-out);
 }
-a.rate-cta:hover, .rate-buy:hover:not(:disabled) { background: var(--ink-2); }
+a.rate-cta:hover, .rate-buy:hover:not(:disabled) { background: var(--accent-bright); }
 .rate-buy { font: inherit; font-size: var(--text-sm); font-weight: 700; border: 0; cursor: pointer; }
 .rate-hero .rate-buy { background: var(--paper); color: var(--ink); }
 .rate-hero .rate-buy:hover:not(:disabled) { background: var(--paper-4); }
@@ -355,15 +260,8 @@ a.rate-cta:hover, .rate-buy:hover:not(:disabled) { background: var(--ink-2); }
 .dash { color: var(--ink-4); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-@media (max-width: 1024px) {
-  .strip-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .strip-head { grid-template-columns: minmax(0, 1fr) auto; }
-  .strip-lede { grid-column: 1 / -1; grid-row: 2; }
-}
 @media (max-width: 767px) {
-  .archive-strip, .pricing { padding-inline: var(--space-4); }
-  .strip-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: var(--space-3); margin-inline: calc(var(--space-4) * -1); padding: 0 var(--space-4) var(--space-2); scrollbar-width: none; }
-  .strip-row > * { flex: 0 0 82%; scroll-snap-align: start; }
+  .pricing { padding-inline: var(--space-4); }
   .rate-card { grid-template-columns: minmax(0, 1fr); }
   .pricing-note { grid-row: auto; }
   .rate { grid-column: 1 !important; grid-row: auto; border-left: 0; border-top: 1px solid var(--rule); }

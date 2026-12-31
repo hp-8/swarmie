@@ -2,12 +2,12 @@
   <header class="nav">
     <router-link to="/" class="brand-mark">Swarmie</router-link>
     <nav class="nav-links" aria-label="Primary">
-      <router-link :to="{ path: '/', hash: '#memo' }" class="nav-link">Sample memo</router-link>
+      <router-link :to="{ path: '/', hash: '#sample' }" class="nav-link">Try a sample</router-link>
       <router-link to="/roasts" class="nav-link">Archive</router-link>
       <router-link :to="{ path: '/', hash: '#pricing' }" class="nav-link">Pricing</router-link>
       <router-link to="/mcp" class="nav-link">MCP</router-link>
       <router-link v-if="BILLING_ENABLED" :to="session ? '/account' : '/signin'" class="nav-link nav-account">{{ session ? 'Account' : 'Sign in' }}</router-link>
-      <router-link to="/new" class="nav-cta">Submit a pitch</router-link>
+      <router-link to="/new" class="nav-cta">Try your idea</router-link>
     </nav>
   </header>
 </template>
@@ -31,10 +31,10 @@ import { BILLING_ENABLED, session } from '../../lib/account'
 .nav-cta {
   font-size: var(--text-sm); font-weight: 700; white-space: nowrap;
   padding: 8px 14px; border-radius: var(--radius-sm);
-  background: var(--ink); color: var(--paper);
+  background: var(--accent); color: var(--paper);
   transition: background var(--dur-fast) var(--ease-out);
 }
-.nav-cta:hover { background: var(--ink-2); }
+.nav-cta:hover { background: var(--accent-bright); }
 @media (max-width: 767px) {
   .nav { padding: var(--space-3) var(--space-4); }
   .nav-link:not(.nav-account) { display: none; }

@@ -40,8 +40,8 @@ const ELLIPSIS = '…'
 const PAD = 64
 const MAX_TEXT_W = CARD_W - PAD * 2
 
-const FONT_DISPLAY = '"Source Serif 4", Georgia, "Times New Roman", serif'
-const FONT_SANS = '"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif'
+const FONT_DISPLAY = '"Hanken Grotesk", system-ui, sans-serif'
+const FONT_SANS = '"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif'
 const FONT_MONO = '"JetBrains Mono", ui-monospace, SFMono-Regular, monospace'
 
 // ---------------------------------------------------------------------------

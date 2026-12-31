@@ -10,7 +10,7 @@ export const SWARMS = [
     enabled: true,
     agentNoun: 'agents',
     title: 'What should the panel review?',
-    sub: 'The more specific you are, the more useful the memo.',
+    sub: 'The more specific you are, the more useful the answer.',
     placeholder: "Paste your website link, a ChatGPT or Claude chat, or a few sentences: what it is, who it's for and what it costs.",
   },
   {

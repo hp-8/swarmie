@@ -130,8 +130,8 @@ function changeEmail() {
 .label { font-size: var(--text-sm); font-weight: 700; }
 .input { font: inherit; padding: 12px 14px; border: 1px solid var(--rule-2); border-radius: var(--radius-sm); color: var(--ink); background: var(--paper); }
 .input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px oklch(50% 0.11 250 / 0.15); }
-.btn { margin-top: var(--space-2); font: inherit; font-weight: 700; padding: 13px 18px; border: 0; border-radius: var(--radius-sm); background: var(--ink); color: var(--paper); cursor: pointer; }
-.btn:hover:not(:disabled) { background: var(--ink-2); }
+.btn { margin-top: var(--space-2); font: inherit; font-weight: 700; padding: 13px 18px; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--paper); cursor: pointer; }
+.btn:hover:not(:disabled) { background: var(--accent-bright); }
 .btn:disabled { background: var(--paper-4); color: var(--ink-3); cursor: not-allowed; }
 .error { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--warn); }
 .sent-title { margin: 0; font-weight: 700; font-size: var(--text-lg); }

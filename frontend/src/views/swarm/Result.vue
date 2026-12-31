@@ -8,7 +8,7 @@
       <span class="rail-context">Decision memo · {{ jobShort }}</span>
       <div class="rail-right">
         <div class="rail-tabs">
-          <button class="rail-tab" :class="{ active: tab === 'report' }" @click="tab = 'report'">Memo</button>
+          <button class="rail-tab" :class="{ active: tab === 'report' }" @click="tab = 'report'">Result</button>
           <button class="rail-tab" :class="{ active: tab === 'brain' }" @click="tab = 'brain'">Panel map</button>
         </div>
         <button class="rail-action" @click="copyShareUrl">
@@ -98,18 +98,23 @@
     </main>
 
     <main v-else-if="report" class="memo-main scroll-zone">
-      <DecisionMemo
-        :report="report"
-        :parsed-pitch="parsedPitch"
-        :copy="copy"
-        :job-id="jobId"
-        :reaction-count="reactions.length"
-      >
-        <template #extra>
-          <DeckDiagnosis v-if="deckDiagnosis" :d="deckDiagnosis" />
-          <LaunchBrief v-else-if="launchBrief" :b="launchBrief" />
-        </template>
-      </DecisionMemo>
+      <OutlookView v-if="report.outlook" :outlook="report.outlook" :subject="parsedPitch?.one_liner || ''" />
+      <!-- With an outlook the memo is the detail behind it; without one it is the result. -->
+      <component :is="report.outlook ? 'details' : 'div'" class="memo-more">
+        <summary v-if="report.outlook">Read the full memo</summary>
+        <DecisionMemo
+          :report="report"
+          :parsed-pitch="parsedPitch"
+          :copy="copy"
+          :job-id="jobId"
+          :reaction-count="reactions.length"
+        >
+          <template #extra>
+            <DeckDiagnosis v-if="deckDiagnosis" :d="deckDiagnosis" />
+            <LaunchBrief v-else-if="launchBrief" :b="launchBrief" />
+          </template>
+        </DecisionMemo>
+      </component>
     </main>
 
     <footer v-if="report" class="foot-strip">
@@ -137,6 +142,7 @@ import AgentChatPanel from './AgentChatPanel.vue'
 import AiDisclosure from '../../components/AiDisclosure.vue'
 import DeckDiagnosis from '../../components/swarm/DeckDiagnosis.vue'
 import LaunchBrief from '../../components/swarm/LaunchBrief.vue'
+import OutlookView from '../../components/swarm/OutlookView.vue'
 import DecisionMemo from '../../components/swarm/DecisionMemo.vue'
 import FeedbackWidget from '../../components/feedback/FeedbackWidget.vue'
 import { useRoute } from 'vue-router'
@@ -391,8 +397,11 @@ onMounted(() => {
   transition: all var(--dur-fast) var(--ease-out);
 }
 .rail-action:hover { color: var(--ink); background: var(--paper-3); }
-.rail-action.accent { background: var(--ink); border-color: var(--ink); color: var(--paper); font-weight: 600; }
-.rail-action.accent:hover { background: var(--ink-2); }
+details.memo-more { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-6) var(--space-8); }
+.memo-more > summary { padding: var(--space-4) 0; border-top: 2px solid var(--ink); font-size: var(--text-lg); font-weight: 600; cursor: pointer; }
+@media (max-width: 767px) { details.memo-more { padding-inline: var(--space-4); } }
+.rail-action.accent { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 600; }
+.rail-action.accent:hover { background: var(--accent-bright); }
 .rail-action:active { transform: scale(0.96); }
 .rail-action:disabled { opacity: 0.5; cursor: not-allowed; }
 .rail-action:disabled:hover { color: var(--ink-2); border-color: var(--rule-2); background: transparent; }
@@ -467,7 +476,7 @@ onMounted(() => {
   cursor: pointer;
   transition: background var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out);
 }
-.rail-tab.active { background: var(--ink); color: var(--paper); }
+.rail-tab.active { background: var(--accent); color: var(--paper); }
 
 /* brain main */
 .brain-main {

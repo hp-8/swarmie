@@ -47,6 +47,8 @@ class RoastReport:
     deck_diagnosis: dict[str, Any] | None = None  # DeckDiagnosis.to_dict() or None
     # --- launch brief (launch swarm): community stress-test summary ---
     launch_brief: dict[str, Any] | None = None  # None on non-launch runs
+    # --- outlook (validate runs): the crowd model behind the paths picture, see outlook.py ---
+    outlook: dict[str, Any] | None = None
     # --- PMF Readiness Index (calibrated composite; None if weights absent) ---
     pmf_index: dict[str, Any] | None = None  # {value, band, index_version, calibration_status}
     # --- advisor brief (additive; empty on old results / LLM failure) ---
@@ -467,6 +469,8 @@ class RoastReporter:
     IGNORE_LABELS = _IGNORE_LABELS
     IGNORE_IMPLICATIONS = _IGNORE_IMPLICATIONS
 
+    outlook: dict[str, Any] | None = None  # set by the pipeline when there is one
+
     def __init__(self, tracker: UsageTracker | None = None):
         self.llm = LLM(tier="synth", tracker=tracker)
 
@@ -531,6 +535,11 @@ class RoastReporter:
             confidence_ceiling = "med"
         else:
             confidence_ceiling = "high"
+        if self.outlook:
+            # A model of a crowd is never high confidence. Reviewers asked directly can lift it.
+            ck = self.outlook.get("check") or {}
+            solid = ck.get("asked", 0) >= 6 and ck["agreed"] / ck["asked"] >= 0.7
+            confidence_ceiling = "med" if solid else "low"
 
         # Strip enrichment fields from the payload sent to LLM (they're empty at this point)
         payload_objections = [
@@ -563,6 +572,13 @@ class RoastReporter:
                 for ir in ignore_reasons
             ],
         }
+
+        if self.outlook:
+            payload["modelled_crowd"] = {
+                **self.outlook["today"],
+                "meaning": "people left after each stage; 'lost' says why. A model, not a survey.",
+                "best_single_change": self.outlook["best_move"],
+            }
 
         messages = [
             {"role": "system", "content": self.NARRATIVE_SYSTEM},

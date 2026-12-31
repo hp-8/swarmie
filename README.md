@@ -62,6 +62,14 @@ Powered by:
 
 ---
 
+## The outlook
+
+Validate reviews open with a picture of where the idea could go. One AI call describes up to 30 kinds of people; plain arithmetic turns them into a crowd and works out who gets it, wants it and would buy it. That keeps a 500 person review at about 22 AI calls, and lets the price, buyer and proof controls respond instantly. The model lives in `backend/app/services/swarm/outlook.py` with a tested twin in `frontend/src/lib/outlook.js`.
+
+It is a model, not a forecast, and has not been checked against real launches yet.
+
+---
+
 ## Use it from Claude, ChatGPT or Cursor
 
 Swarmie has a remote MCP server at `https://mcp.swarmie.harshpatadia.com/mcp`. The first small review on each account is free. Setup: [swarmie.harshpatadia.com/mcp](https://swarmie.harshpatadia.com/mcp).

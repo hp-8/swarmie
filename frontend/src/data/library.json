@@ -1,0 +1,206 @@
+{
+ "behaviours": [
+  {
+   "id": "clarity",
+   "reason": "get",
+   "name": "Easy wins trust",
+   "says": "When something is easy to take in, people judge it more kindly. When it takes effort, they back away.",
+   "do": "Say what it does and for whom in one plain line.",
+   "strength": "mixed",
+   "source": "Alter and Oppenheimer, 2009 review. Some later tests found weaker effects.",
+   "url": "https://consensus.app/papers/details/w:3c711f08-12e4-4847-a9cd-8014faaaf054/"
+  },
+  {
+   "id": "complex",
+   "reason": "get",
+   "name": "Interesting is not the same as used",
+   "says": "People say they want complex new products, then adopt the simpler ones with a clear advantage.",
+   "do": "Lead with one job, not the whole feature list.",
+   "strength": "strong",
+   "source": "Arts and colleagues, 2011 meta-analysis",
+   "url": "https://consensus.app/papers/details/w:05d51668-5d9e-4eb6-ba41-7314f8c0fbfa/"
+  },
+  {
+   "id": "habit",
+   "reason": "want",
+   "name": "People stick with what they have",
+   "says": "Given the choice, people tend to keep what they already use, even when switching could be better.",
+   "do": "Show what staying the same costs them each week.",
+   "strength": "strong",
+   "source": "Samuelson and Zeckhauser, 1988. Three of four scenarios held up in a 2021 repeat.",
+   "url": "https://consensus.app/papers/details/w:ef30efb8-5b0e-458d-87f9-b811f4017cae/"
+  },
+  {
+   "id": "fit",
+   "reason": "want",
+   "name": "It has to beat today and fit in",
+   "says": "New things spread when they are clearly better, fit how people already work and are not complicated.",
+   "do": "Name the tool or habit you replace, and the one thing you do better.",
+   "strength": "strong",
+   "source": "Tornatzky and Klein, 1982 meta-analysis of 75 articles",
+   "url": "https://consensus.app/papers/details/w:bae87728-2fe6-4561-b383-9948ffc03f79/"
+  },
+  {
+   "id": "say_do",
+   "reason": "price",
+   "name": "People overstate what they'd pay",
+   "says": "Across 77 studies, people said they would pay 21% more than they really did. This picture already corrects for that.",
+   "do": "Ask for a deposit or a pre-order, not an opinion.",
+   "strength": "strong",
+   "source": "Schmidt and Bijmolt, 2019 meta-analysis",
+   "url": "https://consensus.app/papers/details/w:dfb01137-c333-448b-98b1-9c1bd8b1503c/"
+  },
+  {
+   "id": "fair_price",
+   "reason": "price",
+   "name": "A price is judged against another price",
+   "says": "People compare your price with past prices, rivals and what they think it costs you, and tend to assume it is too high.",
+   "do": "Put your price next to what the problem costs them today.",
+   "strength": "fair",
+   "source": "Bolton, Warlop and Alba, 2003",
+   "url": "https://consensus.app/papers/details/w:eb449fc3-e834-446b-81b0-e4efd92822d7/"
+  },
+  {
+   "id": "free",
+   "reason": "price",
+   "name": "Free is more than a low price",
+   "says": "In experiments, dropping a small price to zero moved far more people than the saving alone explains.",
+   "do": "Try a free first use instead of a lower price.",
+   "strength": "mixed",
+   "source": "Shampanier and Ariely, 2006. Later studies show the effect depends on the setting.",
+   "url": "https://consensus.app/papers/details/w:1a3c6f9b-73f7-4da3-9ebb-8dc68bfec908/"
+  },
+  {
+   "id": "committee",
+   "reason": "buyer",
+   "name": "Organisations buy as a group",
+   "says": "In organisations, the user, the budget holder and the person who can block it are often different people.",
+   "do": "Write one line for the person who signs.",
+   "strength": "fair",
+   "source": "Cabanelas and colleagues, 2022 review of 50 years of research",
+   "url": "https://consensus.app/papers/details/w:c5ee2781-f6ee-4bc5-8cbb-6029c91542b5/"
+  },
+  {
+   "id": "risk",
+   "reason": "proof",
+   "name": "Risk stops people buying",
+   "says": "The riskier a purchase feels, the less likely people are to intend to buy it.",
+   "do": "Take one risk away: a trial, a refund, or a clear answer on privacy.",
+   "strength": "strong",
+   "source": "Pelaez and colleagues, 2017 meta-analysis of 35 studies",
+   "url": "https://consensus.app/papers/details/w:6479f7d6-79bd-43f6-be19-9c5580eb47f2/"
+  },
+  {
+   "id": "peers",
+   "reason": "proof",
+   "name": "Other people's reviews sell",
+   "says": "More reviews go with more sales, and the number of reviews matters more than how glowing they are.",
+   "do": "Get five real users to say what changed for them.",
+   "strength": "strong",
+   "source": "Babić Rosario and colleagues, 2016 meta-analysis of 96 studies",
+   "url": "https://consensus.app/papers/details/w:4cd2dd9a-7319-47f0-8d45-ad9230f18d9f/"
+  }
+ ],
+ "cases": [
+  {
+   "id": "wave",
+   "reason": "get",
+   "outcome": "stopped",
+   "name": "Google Wave",
+   "year": 2010,
+   "line": "Reviewers said many people never understood what it was for. Google stopped it about a year after launch, citing low adoption.",
+   "source": "CNN Money",
+   "url": "https://money.cnn.com/2010/08/04/technology/google_wave_rip/index.htm"
+  },
+  {
+   "id": "dropbox",
+   "reason": "get",
+   "outcome": "solved",
+   "name": "Dropbox",
+   "year": 2008,
+   "line": "Its founder says one short demo video took the waiting list from about 5,000 people to 75,000 overnight.",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2011/10/19/dropbox-minimal-viable-product"
+  },
+  {
+   "id": "quibi",
+   "reason": "want",
+   "outcome": "stopped",
+   "name": "Quibi",
+   "year": 2020,
+   "line": "It raised $1.75 billion and closed about six months after launch. Its leaders said the idea may not have been strong enough on its own, or the timing was wrong.",
+   "source": "The Hollywood Reporter",
+   "url": "https://www.hollywoodreporter.com/news/quibi-to-shut-down-six-months-after-launch"
+  },
+  {
+   "id": "instagram",
+   "reason": "want",
+   "outcome": "solved",
+   "name": "Instagram",
+   "year": 2010,
+   "line": "It began as Burbn, a check-in app. The founders saw people loved posting photos, and cut almost everything else.",
+   "source": "CNN Money",
+   "url": "https://money.cnn.com/2011/09/13/technology/startups/instagram_burbn/index.htm"
+  },
+  {
+   "id": "juicero",
+   "reason": "price",
+   "outcome": "stopped",
+   "name": "Juicero",
+   "year": 2017,
+   "line": "It sold a $400 juice press, first priced near $700. Reporters showed the packs could be squeezed by hand, and it closed months later.",
+   "source": "Fortune",
+   "url": "https://fortune.com/2017/09/01/juicero-is-shutting-down/"
+  },
+  {
+   "id": "dsc",
+   "reason": "price",
+   "outcome": "solved",
+   "name": "Dollar Shave Club",
+   "year": 2012,
+   "line": "It sold razors by post from as little as $1 a month. In 2016 Unilever bought it for a reported $1 billion.",
+   "source": "Fortune",
+   "url": "https://fortune.com/2016/07/19/unilever-buys-dollar-shave-club-for-1-billion/"
+  },
+  {
+   "id": "amplify",
+   "reason": "buyer",
+   "outcome": "stopped",
+   "name": "Amplify tablets",
+   "year": 2015,
+   "line": "It built tablets for schools and sold about 30,000, most of them to one district. Its owner wrote off $371 million and wound the tablets down.",
+   "source": "Education Week",
+   "url": "https://www.edweek.org/technology/news-corp-to-wind-down-amplifys-tablet-business/2015/08"
+  },
+  {
+   "id": "slack",
+   "reason": "buyer",
+   "outcome": "solved",
+   "name": "Slack",
+   "year": 2019,
+   "line": "Its filing says many organisations start with people using the free plan on their own, then upgrade as more of them join.",
+   "source": "Slack's S-1 filing, SEC",
+   "url": "https://www.sec.gov/Archives/edgar/data/1764925/000162828019004786/slacks-1.htm"
+  },
+  {
+   "id": "inbloom",
+   "reason": "proof",
+   "outcome": "stopped",
+   "name": "inBloom",
+   "year": 2014,
+   "line": "It had $100 million in backing to store student data. Parents worried about privacy, most of its partner states left, and it closed.",
+   "source": "Education Week",
+   "url": "https://www.edweek.org/technology/inbloom-to-shut-down-amid-growing-data-privacy-concerns/2014/04"
+  },
+  {
+   "id": "airbnb",
+   "reason": "proof",
+   "outcome": "solved",
+   "name": "Airbnb",
+   "year": 2011,
+   "line": "The founders visited hosts and photographed homes themselves. Later, homes with professional photos were booked about 2.5 times as often.",
+   "source": "Fast Company",
+   "url": "https://fastcompany.com/1786980/airbnbs-small-army-photographers-are-making-you-and-them-look-good"
+  }
+ ]
+}

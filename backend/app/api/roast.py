@@ -32,6 +32,7 @@ from ..services import ai_traffic, billing
 from . import analytics
 from ..services.job_store import RoastJob, make_store
 from ..services.link_reader import LinkError, find_link, read_link
+from ..services.swarm import outlook as outlook_model
 from ..services.swarm.pitch_parser import NOT_A_PITCH
 from ..services.swarm import (
     CHAT_SOFT_CAP,
@@ -42,6 +43,7 @@ from ..services.swarm import (
     DeckEvaluator,
     DeckExtractor,
     DeckLoadError,
+    OutlookBuilder,
     chat_with_agent,
     get_swarm,
     load_pdf,
@@ -109,6 +111,17 @@ def _push_event(job: RoastJob, event_type: str, payload: Any) -> None:
     _store.append_event(job.job_id, {"type": event_type, "data": payload})
 
 
+def _build_outlook(job: RoastJob, pitch: Any, tracker: UsageTracker) -> dict | None:
+    """The crowd model for validate runs. None falls back to the older per-reviewer run."""
+    if job.swarm_type != "validate":
+        return None
+    try:
+        return OutlookBuilder(tracker=tracker).build(pitch, job.n_agents)
+    except Exception:
+        logger.warning("[%s] outlook failed; running reviewers one by one", job.job_id, exc_info=True)
+        return None
+
+
 def _run_pipeline(job: RoastJob) -> None:
     """Run the full pipeline on a background thread. Updates job in place."""
     print(f"[{job.job_id}] pipeline thread STARTED", flush=True)
@@ -153,8 +166,16 @@ def _run_pipeline(job: RoastJob) -> None:
 
         # Stage 2 — generate archetypes
         t = _stage("generating_archetypes", 0.15)
-        archgen = spec.archgen_cls(tracker=tracker)
-        archetypes = archgen.generate(pitch, n_archetypes=spec.n_archetypes)
+        outlook = _build_outlook(job, pitch, tracker)
+        n_voices = job.n_agents
+        if outlook:
+            n_voices = outlook_model.voices_for(job.n_agents)
+            archetypes = outlook_model.archetypes(outlook, n_voices)
+            n_voices = len(archetypes)
+            _push_event(job, "outlook", outlook)
+        else:
+            archgen = spec.archgen_cls(tracker=tracker)
+            archetypes = archgen.generate(pitch, n_archetypes=spec.n_archetypes)
         job.archetypes = [a.to_dict() for a in archetypes]
         _store.persist(job)
         _push_event(job, "archetypes", [a.to_dict() for a in archetypes])
@@ -168,7 +189,7 @@ def _run_pipeline(job: RoastJob) -> None:
         # Stage 3 — run swarm
         t = _stage("running_swarm", 0.25)
         completed = 0
-        total = job.n_agents
+        total = n_voices
 
         def _on_thinking(agent_id: str, arch, action: str) -> None:
             _push_event(job, "thinking", {
@@ -192,7 +213,7 @@ def _run_pipeline(job: RoastJob) -> None:
                     f"cost=${tracker.total_cost_usd:.4f}"
                 )
 
-        runner = spec.runner_cls(tracker=tracker)
+        runner = (outlook_model.VoiceRunner if outlook else spec.runner_cls)(tracker=tracker)
         loop = asyncio.new_event_loop()
         try:
             asyncio.set_event_loop(loop)
@@ -200,7 +221,7 @@ def _run_pipeline(job: RoastJob) -> None:
                 runner.run(
                     pitch=pitch,
                     archetypes=archetypes,
-                    n_agents=job.n_agents,
+                    n_agents=n_voices,
                     on_reaction=_on_reaction,
                     on_thinking=_on_thinking,
                 )
@@ -229,9 +250,13 @@ def _run_pipeline(job: RoastJob) -> None:
         # Stage 4 — synthesize report
         t = _stage("reporting", 0.9)
         reporter = spec.reporter_cls(tracker=tracker)
+        if outlook:
+            outlook["check"] = outlook_model.check(outlook, reactions)
+            reporter.outlook = outlook
         report = reporter.report(pitch, reactions)
         if deck_diagnosis is not None:
             report.deck_diagnosis = deck_diagnosis
+        report.outlook = outlook
         job.report = report.to_dict()
         _push_event(job, "report", report.to_dict())
         logger.info(f"[{job.job_id}] report done in {time.time()-t:.1f}s")
