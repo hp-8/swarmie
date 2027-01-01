@@ -29,12 +29,16 @@
     <div class="ol-why" aria-live="polite">
       <div>
         <h3>{{ why.title }}</h3>
-        <blockquote v-if="speaker">“{{ speaker.says }}”<cite>AI reviewer, {{ speaker.role }}</cite></blockquote>
-        <p v-if="behaviour" class="do"><b>Test it this week.</b> {{ behaviour.do }}</p>
-        <button v-if="move" type="button" class="move" @click="takeMove">
-          {{ moveLabel }}<span>{{ move.buy }} would buy, not {{ result.buy }}</span>
-        </button>
+        <p v-if="behaviour" class="do">{{ behaviour.do }}</p>
       </div>
+      <button v-if="move" type="button" class="move" @click="takeMove">
+        {{ moveLabel }}<span>{{ move.buy }} would buy, not {{ result.buy }}</span>
+      </button>
+    </div>
+
+    <details class="ol-more">
+      <summary>Why, and who’s been here before</summary>
+      <blockquote v-if="speaker">“{{ speaker.says }}”<cite>AI reviewer, {{ speaker.role }}</cite></blockquote>
       <dl v-if="behaviour">
         <div>
           <dt>{{ behaviour.name }}</dt>
@@ -45,13 +49,14 @@
           <dd>{{ c.line }} <a :href="c.url" target="_blank" rel="noopener">{{ c.source }}</a></dd>
         </div>
       </dl>
-    </div>
-
+      <p class="ol-note">
+        AI described {{ o.types.length }} kinds of people, and we modelled them as {{ o.people }}.
+        <template v-if="o.check">We asked {{ o.check.asked }} of them directly, and {{ o.check.agreed }} matched this picture.</template>
+        People overstate what they’d pay, so we correct for it. Cases are examples, not proof.
+      </p>
+    </details>
     <p class="ol-note">
-      Not a forecast. <template v-if="o.sample">Sample numbers. </template>{{ o.types.length }} kinds of people, described by AI and modelled as {{ o.people }}.
-      <template v-if="o.check">We asked {{ o.check.asked }} of them directly, and {{ o.check.agreed }} matched this picture.</template>
-      <template v-if="!o.price_known"> You didn't give a price, so we started from an estimate.</template>
-      Cases are examples, not proof.
+      {{ o.sample ? 'Sample numbers. ' : '' }}Modelled by AI. Not a forecast.{{ o.price_known ? '' : ' Your pitch had no price, so we estimated one.' }}
     </p>
   </section>
 </template>
@@ -271,15 +276,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ol-stages b { display: block; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .ol-stages .hot b { color: var(--hot); }
 
-.ol-why { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--space-6) var(--space-8); margin-top: var(--space-6); }
+.ol-why { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-7); margin-top: var(--space-5); }
 .ol-why h3 { margin: 0; font-size: var(--text-xl); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
 blockquote { margin: var(--space-3) 0 0; font-size: var(--text-lg); line-height: 1.4; color: var(--ink-2); }
 cite { display: block; margin-top: var(--space-1); font-style: normal; font-size: var(--text-sm); color: var(--ink-3); }
-.do { margin: var(--space-4) 0 0; line-height: 1.5; }
-.move { display: grid; gap: 2px; margin-top: var(--space-5); padding: var(--space-3) var(--space-5); border-radius: var(--radius-md); background: var(--accent); color: var(--paper); font-weight: 600; text-align: left; }
+.do { margin: var(--space-1) 0 0; font-size: var(--text-md); line-height: 1.5; color: var(--ink-2); }
+.move { display: grid; gap: 2px; padding: var(--space-3) var(--space-5); border-radius: var(--radius-md); background: var(--accent); color: var(--paper); font-weight: 600; text-align: left; }
 .move:hover { background: var(--accent-bright); }
 .move span { font-weight: 400; }
-dl { margin: 0; }
+.ol-more { margin-top: var(--space-5); border-top: 1px solid var(--rule); }
+summary { padding: var(--space-4) 0; font-weight: 600; cursor: pointer; }
+summary:hover { color: var(--accent); }
+.ol-more blockquote { margin: 0 0 var(--space-5); }
+dl { margin: 0; max-width: 78ch; }
 dl > div { padding: var(--space-3) 0; border-top: 1px solid var(--rule); }
 dl > div:first-child { border-top: 0; padding-top: 0; }
 dt { font-weight: 600; }
@@ -287,11 +296,11 @@ dd { margin: 2px 0 0; line-height: 1.5; color: var(--ink-2); }
 dl a { color: var(--ink-3); font-size: var(--text-sm); text-decoration: underline; text-underline-offset: 3px; }
 dl a:hover { color: var(--accent); }
 dl i { font-style: normal; font-weight: 400; font-size: var(--text-sm); color: var(--ink-3); }
-.ol-note { margin: var(--space-6) 0 0; font-size: var(--text-sm); line-height: 1.55; color: var(--ink-3); max-width: 78ch; }
+.ol-note { margin: var(--space-3) 0 0; font-size: var(--text-sm); line-height: 1.55; color: var(--ink-3); max-width: 78ch; }
 
 @media (max-width: 767px) {
   .ol { padding: var(--space-5) var(--space-4); }
-  .ol-why { grid-template-columns: minmax(0, 1fr); }
+  .move { width: 100%; }
   .seg { width: 100%; }
   .seg button { flex: 1; padding: 0 var(--space-2); }
   .price { width: 100%; }
