@@ -1,6 +1,6 @@
 <template>
   <header class="nav">
-    <router-link to="/" class="brand-mark">Swarmie</router-link>
+    <router-link to="/" aria-label="Swarmie home"><BrandLogo /></router-link>
     <nav class="nav-links" aria-label="Primary">
       <router-link :to="{ path: '/', hash: '#sample' }" class="nav-link">Try a sample</router-link>
       <router-link to="/roasts" class="nav-link">Archive</router-link>
@@ -13,6 +13,7 @@
 </template>
 
 <script setup>
+import BrandLogo from '../BrandLogo.vue'
 import { BILLING_ENABLED, session } from '../../lib/account'
 </script>
 
@@ -24,7 +25,6 @@ import { BILLING_ENABLED, session } from '../../lib/account'
   background: oklch(100% 0 0 / 0.94);
   border-bottom: 1px solid var(--rule);
 }
-.brand-mark { font-size: var(--text-md); font-weight: 700; letter-spacing: -0.01em; }
 .nav-links { display: flex; align-items: center; gap: var(--space-5); }
 .nav-link { font-size: var(--text-sm); color: var(--ink-2); }
 .nav-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }

@@ -12,6 +12,11 @@ A hundred threads, one per person, moving through an idea until some of them sto
 - **`--hot` (coral):** people who stop. Never decoration.
 - **`--warn` / `--live`:** risk labels and good results in the memo.
 
+## Logo
+Three threads draw an S: two carry on, the coral one stops. It is defined once in `src/lib/logo.js`. Use
+`BrandLogo.vue` on pages and run `node scripts/logo.mjs` to regenerate the files in `/public`. Browser tabs use
+a simpler two-thread version on a teal tile. Don't recolour, rotate or outline it.
+
 ## Typography
 Hanken Grotesk throughout. Headlines are large, tight and semibold. Body is 16px, small text never below 13px.
 

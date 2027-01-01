@@ -1,8 +1,10 @@
 <div align="center">
 
-# 🐝 Swarmie
+<img src="./frontend/public/logo.svg" alt="" width="72" height="90" />
 
-**Roast your startup with 500 AI users in 60 seconds.**
+# Swarmie
+
+**See where your startup idea could go.**
 
 Founder validation through AI swarm simulation. Paste a pitch and watch 100–500 AI users react like a real Reddit / HN / Product Hunt thread — objections, questions, snark, and silence — then walk away with a **decision brief**: ship, sharpen, or kill, plus the exact questions to ask real users next.
 

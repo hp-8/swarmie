@@ -2,7 +2,7 @@
  * Swarmie decision-memo PDF.
  *
  * Mirrors the V2 result page (components/swarm/DecisionMemo.vue) on A4 with
- * jsPDF primitives: white paper, ink text, serif verdict, red used only as a
+ * jsPDF primitives: white paper, ink text, coral used only as a
  * highlight behind risk flags. Text stays selectable and the file small.
  *
  * Flow: header → subject + panel facts → verdict → action panel (this week,
@@ -14,6 +14,7 @@
  * Public surface: generateRoastPDF({ report, parsedPitch, jobId, swarmType, reactionCount }).
  */
 
+import { LOGO_COLORS, LOGO_SIZE, THREADS, THREAD_WIDTH, threadPoints } from '../logo'
 import { recPhrase, verdictMeta } from '../verdict'
 
 // jsPDF is imported dynamically in generateRoastPDF so it is only fetched
@@ -28,21 +29,20 @@ const CW = PAGE_W - M.left - M.right
 // tokens.css (light) as RGB.
 const C = {
   paper: [255, 255, 255],
-  paper2: [246, 247, 249],
+  paper2: [244, 249, 248],
   paper3: [236, 238, 242],
-  rule: [227, 230, 234],
+  rule: [217, 227, 225],
   rule2: [203, 208, 214],
-  ink: [29, 33, 39],
-  ink2: [61, 67, 76],
-  ink3: [95, 103, 115],
+  ink: [16, 33, 31],
+  ink2: [49, 67, 63],
+  ink3: [80, 98, 94],
   ink4: [122, 129, 140],
-  live: [43, 122, 75],
-  warn: [191, 47, 42],
+  live: [11, 91, 85],
+  warn: [184, 67, 42],
   warnHl: [247, 212, 206],
-  logo: { core: [255, 107, 53], a: [45, 110, 247], b: [21, 193, 163], c: [255, 201, 79], d: [255, 93, 162] },
 }
 
-const SERIF = 'times'
+const SERIF = 'helvetica' // headlines; one family, like the site
 const SANS = 'helvetica'
 
 // ---------------------------------------------------------------------------
@@ -145,23 +145,26 @@ function hbar(doc, x, y, w, pct, color) {
 // sections
 // ---------------------------------------------------------------------------
 
-function drawLogo(doc, x, y, s) {
-  const p = (v) => (v * s) / 120
-  stroke(doc, [120, 120, 118])
-  doc.setLineWidth(p(3))
-  for (const [ex, ey] of [[28, 42], [92, 42], [28, 82], [92, 82]]) doc.line(x + p(60), y + p(60), x + p(ex), y + p(ey))
-  const L = C.logo
-  for (const [cx, cy, r, col] of [[60, 60, 22, L.core], [28, 42, 9, L.a], [92, 42, 9, L.b], [28, 82, 9, L.c], [92, 82, 9, L.d]]) {
-    fill(doc, col)
-    doc.circle(x + p(cx), y + p(cy), p(r), 'F')
+function drawLogo(doc, x, y, size) {
+  const k = size / LOGO_SIZE
+  doc.setLineCap('round')
+  doc.setLineJoin('round')
+  doc.setLineWidth(THREAD_WIDTH * k)
+  for (const t of THREADS) {
+    doc.setDrawColor(LOGO_COLORS[t.color])
+    const [[x0, y0], ...rest] = threadPoints(t)
+    let [px, py] = [x0, y0]
+    doc.lines(rest.map(([a, b]) => { const step = [(a - px) * k, (b - py) * k]; [px, py] = [a, b]; return step }), x + x0 * k, y + y0 * k, [1, 1], 'S')
   }
+  doc.setLineCap('butt')
+  doc.setLineJoin('miter')
 }
 
 function drawHeader(doc, flow, { report, parsedPitch, jobId, reviewers }) {
-  drawLogo(doc, M.left, flow.y - 4, 20)
+  drawLogo(doc, M.left - 4, flow.y - 6, 26)
   font(doc, SANS, 'bold', 13)
   ink(doc, C.ink)
-  doc.text('Swarmie', M.left + 26, flow.y + 11)
+  doc.text('Swarmie', M.left + 23, flow.y + 11)
   font(doc, SANS, 'normal', 8.5)
   ink(doc, C.ink3)
   const shortId = String(jobId || '').replace('roast_', '').slice(0, 8)
@@ -178,7 +181,10 @@ function drawHeader(doc, flow, { report, parsedPitch, jobId, reviewers }) {
   const a = report.action_split || {}
   const spoke = (a.comment || 0) + (a.post || 0)
   const conf = { low: 'Low', med: 'Medium', high: 'High' }[report.confidence] || 'Low'
-  const facts = `${reviewers} reviewers · ${spoke} spoke · ${Math.round(report.silent_share_pct || 0)}% scrolled past · Confidence ${conf}`
+  const panel = report.outlook
+    ? `${report.outlook.people} people modelled · ${reviewers} asked directly`
+    : `${reviewers} reviewers · ${spoke} spoke · ${Math.round(report.silent_share_pct || 0)}% scrolled past`
+  const facts = `${panel} · Confidence ${conf}`
   flow.y += 2
   para(doc, flow, facts, { size: 8.5, color: C.ink3 })
 }

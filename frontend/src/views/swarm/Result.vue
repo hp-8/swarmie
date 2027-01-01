@@ -1,10 +1,7 @@
 <template>
   <div class="page page-fixed">
     <header class="rail">
-      <router-link to="/" class="brand-mark">
-        <span class="dot"></span>
-        <span class="brand-text">Swarmie</span>
-      </router-link>
+      <router-link to="/" aria-label="Swarmie home"><BrandLogo /></router-link>
       <span class="rail-context">Decision memo · {{ jobShort }}</span>
       <div class="rail-right">
         <div class="rail-tabs">
@@ -136,6 +133,7 @@
 </template>
 
 <script setup>
+import BrandLogo from '../../components/BrandLogo.vue'
 import { ref, shallowRef, computed, onMounted, watch } from 'vue'
 import BrainGraph from './BrainGraph.vue'
 import AgentChatPanel from './AgentChatPanel.vue'
@@ -384,9 +382,6 @@ onMounted(() => {
   border-bottom: 1px solid var(--rule);
   flex-shrink: 0;
 }
-.brand-mark { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-md); font-weight: 700; letter-spacing: -0.01em; }
-.brand-mark .dot { display: none; }
-.brand-text { text-transform: capitalize; }
 .rail-context { font-size: var(--text-sm); color: var(--ink-3); }
 .rail-right { margin-left: auto; display: flex; gap: var(--space-2); }
 .rail-action {

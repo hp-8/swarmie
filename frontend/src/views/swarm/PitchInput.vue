@@ -1,7 +1,7 @@
 <template>
   <div class="page">
     <header class="rail">
-      <router-link to="/" class="brand-mark">Swarmie</router-link>
+      <router-link to="/" aria-label="Swarmie home"><BrandLogo /></router-link>
       <span class="rail-context">New submission</span>
       <a href="https://github.com/hp-8/swarmie" target="_blank" rel="noopener" class="rail-far">GitHub</a>
     </header>
@@ -110,6 +110,7 @@
 </template>
 
 <script setup>
+import BrandLogo from '../../components/BrandLogo.vue'
 import { ref, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { roastApi } from '../../api/roast'
@@ -235,7 +236,6 @@ async function onSubmit() {
 .page { min-height: 100vh; color: var(--ink); background: var(--paper-2); display: flex; flex-direction: column; }
 
 .rail { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-6); background: var(--paper); border-bottom: 1px solid var(--rule); }
-.brand-mark { font-size: var(--text-md); font-weight: 700; letter-spacing: -0.01em; }
 .rail-context { font-size: var(--text-sm); color: var(--ink-3); }
 .rail-far { margin-left: auto; font-size: var(--text-sm); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 
