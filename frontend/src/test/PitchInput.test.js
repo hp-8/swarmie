@@ -46,7 +46,7 @@ describe('PitchInput — panel size note', () => {
     const router = makeRouter()
     await router.push('/new')
     const wrapper = mount(PitchInput, { global: { plugins: [router] } })
-    for (const n of ['20', '500']) {
+    for (const n of ['100 people', '500 people']) {
       await wrapper.findAll('.size-presets button').find((b) => b.text() === n).trigger('click')
       expect(wrapper.find('.field-size .field-meta').text()).not.toMatch(/\$/)
     }
@@ -115,7 +115,7 @@ describe('PitchInput — runHint', () => {
     expect(wrapper.find('.actions-hint').text()).toBe('add a little more detail')
   })
 
-  it('shows agent count hint when canSubmit is true', async () => {
+  it('says how long it takes when ready', async () => {
     const router = makeRouter()
     const wrapper = await mountComp(router)
     const longPitch = 'PROBLEM: We solve the enterprise data silo problem for mid-market SaaS companies in 2024.'
@@ -123,8 +123,7 @@ describe('PitchInput — runHint', () => {
     const checkbox = wrapper.find('input[type="checkbox"]')
     if (checkbox.exists()) await checkbox.setValue(true)
     const hint = wrapper.find('.actions-hint').text()
-    expect(hint).toContain('agents')
-    expect(hint).toContain('60s')
+    expect(hint).toContain('about a minute')
   })
 })
 

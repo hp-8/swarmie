@@ -1,8 +1,10 @@
 <div align="center">
 
-# 🐝 Swarmie
+<img src="./frontend/public/logo.svg" alt="" width="72" height="90" />
 
-**Roast your startup with 500 AI users in 60 seconds.**
+# Swarmie
+
+**See where your startup idea could go.**
 
 Founder validation through AI swarm simulation. Paste a pitch and watch 100–500 AI users react like a real Reddit / HN / Product Hunt thread — objections, questions, snark, and silence — then walk away with a **decision brief**: ship, sharpen, or kill, plus the exact questions to ask real users next.
 
@@ -59,6 +61,14 @@ Powered by:
 - **Two-tier model routing** (cheap reactions / deep agents + synthesis) and a transparent **Gemini fallback**.
 - Any OpenAI-compatible LLM (OpenAI, Anthropic via OpenRouter, Groq, Together, DeepSeek, **Ollama for local/free**).
 - **Supabase** for privacy-light analytics, run history, and feedback (optional).
+
+---
+
+## The outlook
+
+Validate reviews open with a picture of where the idea could go. One AI call describes up to 30 kinds of people; plain arithmetic turns them into a crowd and works out who gets it, wants it and would buy it. That keeps a 500 person review at about 22 AI calls, and lets the price, buyer and proof controls respond instantly. The model lives in `backend/app/services/swarm/outlook.py` with a tested twin in `frontend/src/lib/outlook.js`.
+
+It is a model, not a forecast, and has not been checked against real launches yet.
 
 ---
 

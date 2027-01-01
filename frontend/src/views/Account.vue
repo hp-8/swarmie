@@ -150,8 +150,8 @@ watch(session, (s) => {
 .pack-buy { display: flex; align-items: center; gap: var(--space-4); }
 .pack-price { margin: 0; font-weight: 700; font-size: var(--text-lg); text-align: right; font-variant-numeric: tabular-nums; }
 .pack-was { display: block; font-size: var(--text-xs); font-weight: 500; color: var(--ink-3); }
-.btn { display: inline-block; font: inherit; font-weight: 700; padding: 12px 18px; border: 0; border-radius: var(--radius-sm); background: var(--ink); color: var(--paper); cursor: pointer; }
-.btn:hover:not(:disabled) { background: var(--ink-2); }
+.btn { display: inline-block; font: inherit; font-weight: 700; padding: 12px 18px; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--paper); cursor: pointer; }
+.btn:hover:not(:disabled) { background: var(--accent-bright); }
 .btn:disabled { background: var(--paper-4); color: var(--ink-3); cursor: wait; }
 .btn-sm { padding: 9px 16px; font-size: var(--text-sm); }
 .link { font: inherit; font-size: var(--text-sm); color: var(--ink-2); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }

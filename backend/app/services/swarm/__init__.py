@@ -20,6 +20,7 @@ from .archetype_generator import (
 from .deck_evaluator import DeckDiagnosis, DeckEvaluator
 from .deck_extractor import DeckExtractor, DeckRead, SlideRead
 from .deck_loader import DeckLoadError, load_pdf
+from .outlook import OutlookBuilder
 from .pitch_parser import InvestorPitchParser, LaunchPitchParser, ParsedPitch, PitchParser
 from .registry import DEFAULT_SWARM, SWARMS, SwarmSpec, get_swarm
 from .roast_reporter import InvestorReporter, LaunchReporter, RoastReport, RoastReporter
@@ -52,6 +53,7 @@ __all__ = [
     "LaunchPitchParser",
     "LaunchReporter",
     "LaunchSwarmRunner",
+    "OutlookBuilder",
     "ParsedPitch",
     "PitchParser",
     "RoastReport",

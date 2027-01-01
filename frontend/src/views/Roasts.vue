@@ -60,8 +60,8 @@ const runDate = new Date(`${data.run_date}T00:00:00`).toLocaleDateString('en-US'
 
 .archive-close { margin-top: var(--space-9); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5); }
 .close-title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.02em; }
-.close-btn { font-weight: 700; padding: 13px 20px; border-radius: var(--radius-sm); background: var(--ink); color: var(--paper); transition: background var(--dur-fast) var(--ease-out); }
-.close-btn:hover { background: var(--ink-2); }
+.close-btn { font-weight: 700; padding: 13px 20px; border-radius: var(--radius-sm); background: var(--accent); color: var(--paper); transition: background var(--dur-fast) var(--ease-out); }
+.close-btn:hover { background: var(--accent-bright); }
 
 @media (max-width: 1024px) {
   .archive-head { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }

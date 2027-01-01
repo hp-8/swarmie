@@ -4,12 +4,12 @@ export const SITE = 'https://swarmie.harshpatadia.com'
 
 export const PAGES = {
   '/': {
-    title: 'Swarmie: find the problem you can’t see yet',
-    description: 'Give it a website link, a chat or a few sentences. A panel of AI reviewers writes you a decision memo: what works, the risks you missed and what to test this week. Free, no signup.',
+    title: 'Swarmie: see where your startup idea could go',
+    description: 'Paste a website link, a chat or a few sentences. See who would want your idea, who would buy it and what stops the rest, then try a different price or buyer. Free, no signup.',
   },
   '/new': {
     title: 'Get your startup reviewed | Swarmie',
-    description: 'Paste your website link, a ChatGPT or Claude chat, or your pitch. Up to 20 AI reviewers respond free, no signup, in about a minute.',
+    description: 'Paste your website link, a ChatGPT or Claude chat, or your pitch. See who would want it, who would buy it and what stops the rest. Free, no signup, about a minute.',
   },
   '/mcp': {
     title: 'Swarmie MCP: startup pitch reviews inside Claude and other AI assistants',

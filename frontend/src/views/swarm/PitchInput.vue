@@ -1,7 +1,7 @@
 <template>
   <div class="page">
     <header class="rail">
-      <router-link to="/" class="brand-mark">Swarmie</router-link>
+      <router-link to="/" aria-label="Swarmie home"><BrandLogo /></router-link>
       <span class="rail-context">New submission</span>
       <a href="https://github.com/hp-8/swarmie" target="_blank" rel="noopener" class="rail-far">GitHub</a>
     </header>
@@ -55,10 +55,10 @@
           <div class="side-block field-wrap field-size">
             <div class="field-head">
               <span id="size-label" class="field-label">Panel size</span>
-              <span class="field-meta">{{ agentCount }} reviewers · {{ sizeNote }}</span>
+              <span class="field-meta">{{ sizeNote }}</span>
             </div>
             <div class="size-presets" role="group" aria-labelledby="size-label">
-              <button v-for="n in [20, 100, 250, 500]" :key="n" type="button" :class="{ active: agentCount === n }" :aria-pressed="agentCount === n" :disabled="submitting" @click="agentCount = n">{{ n }}</button>
+              <button v-for="n in sizes" :key="n" type="button" :class="{ active: agentCount === n }" :aria-pressed="agentCount === n" :disabled="submitting" @click="agentCount = n">{{ sizeLabel(n) }}</button>
             </div>
           </div>
 
@@ -102,7 +102,7 @@
     <transition name="launch">
       <div v-if="launching" class="launch-overlay" role="status">
         <p class="launch-label">Convening the panel</p>
-        <p class="launch-sub">{{ agentCount }} {{ activeSwarm.agentNoun }} · {{ deckFile ? 'reading your deck' : kind === 'link' ? 'reading your website' : 'reading your pitch' }}</p>
+        <p class="launch-sub">{{ swarmType === 'validate' ? '' : `${agentCount} ${activeSwarm.agentNoun} · ` }}{{ deckFile ? 'reading your deck' : kind === 'link' ? 'reading your website' : 'reading your pitch' }}</p>
         <div class="launch-bar" aria-hidden="true"><span></span></div>
       </div>
     </transition>
@@ -110,7 +110,8 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import BrandLogo from '../../components/BrandLogo.vue'
+import { ref, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { roastApi } from '../../api/roast'
 import AiDisclosure from '../../components/AiDisclosure.vue'
@@ -135,7 +136,7 @@ function takeDraft() {
   } catch { return '' }
 }
 // Billing on: start on the free panel size so a first review never needs an account.
-const agentCount = ref(BILLING_ENABLED ? 20 : 100)
+const agentCount = ref(20)
 const submitting = ref(false)
 const launching = ref(false)
 const error = ref('')
@@ -177,6 +178,10 @@ const canSubmit = computed(() => {
 // With billing on, larger panels and pack-only types cost one credit.
 const FREE_MAX_AGENTS = 20
 const usesCredit = computed(() => BILLING_ENABLED && (agentCount.value > FREE_MAX_AGENTS || activeSwarm.value.tier === 'pack'))
+// Validate models the whole crowd, so the only real choice is quick or full.
+const sizes = computed(() => (swarmType.value === 'validate' ? [20, 500] : [20, 100, 250, 500]))
+const sizeLabel = (n) => (swarmType.value !== 'validate' ? n : n === 20 ? '100 people' : '500 people')
+watch(sizes, (list) => { if (!list.includes(agentCount.value)) agentCount.value = list[0] })
 const sizeNote = computed(() => {
   if (usesCredit.value) return 'uses 1 credit'
   return 'free'
@@ -189,7 +194,7 @@ const runHint = computed(() => {
   if (!runConsent.value) return 'agree to the terms first'
   if (!canSubmit.value) return deckFile.value ? 'PDF ready' : kind.value === 'chat_link' ? 'paste the messages, not the link' : 'add a little more detail'
   if (deckFile.value) return `${agentCount.value} ${activeSwarm.value.agentNoun} · deck mode · ~90s`
-  return `${agentCount.value} ${activeSwarm.value.agentNoun} · ~60s`
+  return swarmType.value === 'validate' ? 'about a minute' : `${agentCount.value} ${activeSwarm.value.agentNoun}, about a minute`
 })
 
 async function onSubmit() {
@@ -231,7 +236,6 @@ async function onSubmit() {
 .page { min-height: 100vh; color: var(--ink); background: var(--paper-2); display: flex; flex-direction: column; }
 
 .rail { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-6); background: var(--paper); border-bottom: 1px solid var(--rule); }
-.brand-mark { font-size: var(--text-md); font-weight: 700; letter-spacing: -0.01em; }
 .rail-context { font-size: var(--text-sm); color: var(--ink-3); }
 .rail-far { margin-left: auto; font-size: var(--text-sm); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -286,7 +290,7 @@ async function onSubmit() {
 .side-block { margin: 0; padding: 0; border: 0; min-width: 0; }
 .side-block legend { margin-bottom: var(--space-2); }
 
-.swarm-picker { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule-2); border-radius: var(--radius-sm); padding: 2px; gap: 2px; background: var(--paper); }
+.swarm-picker { display: grid; align-items: stretch; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule-2); border-radius: var(--radius-sm); padding: 2px; gap: 2px; background: var(--paper); }
 .swarm-tab {
   font: inherit; font-size: var(--text-sm); font-weight: 600;
   padding: 7px 4px; border: 0; border-radius: 3px;
@@ -294,10 +298,10 @@ async function onSubmit() {
   transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 .swarm-tab:hover:not(:disabled):not(.active) { background: var(--paper-3); color: var(--ink); }
-.swarm-tab.active { background: var(--ink); color: var(--paper); }
+.swarm-tab.active { background: var(--accent); color: var(--paper); }
 .swarm-tab:disabled:not(.active) { color: var(--ink-4); cursor: not-allowed; }
 .swarm-tab-soon { font-weight: 400; }
-.swarm-tab-pack { margin-left: 6px; font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.04em; color: var(--ink-3); }
+.swarm-tab-pack { display: block; font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.04em; color: var(--ink-3); }
 .swarm-tab.active .swarm-tab-pack { color: oklch(100% 0 0 / 0.7); }
 .pack-note { display: grid; gap: var(--space-2); padding: var(--space-4); background: var(--paper); border: 1px solid var(--rule-2); border-radius: var(--radius-sm); }
 .pack-title { margin: 0; font-weight: 700; }
@@ -305,7 +309,7 @@ async function onSubmit() {
 .pack-link { justify-self: start; font-size: var(--text-sm); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 .input-note { margin: var(--space-3) 0 0; font-size: var(--text-sm); color: var(--ink-2); }
-.size-presets { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-2); }
+.size-presets { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-2); }
 .size-presets button {
   font: inherit; font-size: var(--text-sm); font-variant-numeric: tabular-nums;
   padding: 6px 0; border: 1px solid var(--rule-2); border-radius: var(--radius-sm);
@@ -326,11 +330,11 @@ async function onSubmit() {
   font: inherit; font-size: var(--text-md); font-weight: 700;
   padding: 14px var(--space-4);
   border: 0; border-radius: var(--radius-sm);
-  background: var(--ink); color: var(--paper);
+  background: var(--accent); color: var(--paper);
   cursor: pointer;
   transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
-.run-btn:hover:not(:disabled) { background: var(--ink-2); }
+.run-btn:hover:not(:disabled) { background: var(--accent-bright); }
 .run-btn:active:not(:disabled) { transform: translateY(1px); }
 .run-btn:disabled { background: var(--paper-4); color: var(--ink-3); cursor: not-allowed; }
 .actions-hint { font-size: var(--text-sm); color: var(--ink-3); }
@@ -349,7 +353,7 @@ async function onSubmit() {
 .launch-label { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--text-3xl); }
 .launch-sub { margin: 0; color: var(--ink-3); }
 .launch-bar { margin-top: var(--space-4); width: 220px; height: 2px; background: var(--rule); overflow: hidden; }
-.launch-bar span { display: block; height: 100%; width: 40%; background: var(--ink); animation: convene 1.4s var(--ease-in-out) infinite; }
+.launch-bar span { display: block; height: 100%; width: 40%; background: var(--accent); animation: convene 1.4s var(--ease-in-out) infinite; }
 @keyframes convene { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
 .launch-enter-active { transition: opacity 260ms var(--ease-out); }
 .launch-leave-active { transition: opacity 180ms var(--ease-out); }

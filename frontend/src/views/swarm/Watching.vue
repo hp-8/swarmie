@@ -1,7 +1,7 @@
 <template>
   <div class="page page-fixed">
     <header class="rail">
-      <router-link to="/" class="brand-mark">Swarmie</router-link>
+      <router-link to="/" aria-label="Swarmie home"><BrandLogo /></router-link>
       <span class="rail-context">Review in progress · {{ jobShort }}</span>
       <div class="rail-right">
         <span class="status" :class="statusChipClass">{{ statusLabel }}</span>
@@ -157,6 +157,7 @@
 </template>
 
 <script setup>
+import BrandLogo from '../../components/BrandLogo.vue'
 import { watch, ref, shallowRef, triggerRef, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { roastApi } from '../../api/roast'
@@ -387,7 +388,6 @@ onBeforeUnmount(() => {
 .page { color: var(--ink); background: var(--paper); display: flex; flex-direction: column; }
 
 .rail { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-6); border-bottom: 1px solid var(--rule); flex-shrink: 0; }
-.brand-mark { font-size: var(--text-md); font-weight: 700; letter-spacing: -0.01em; }
 .rail-context { font-size: var(--text-sm); color: var(--ink-3); }
 .rail-right { margin-left: auto; display: flex; align-items: center; gap: var(--space-3); }
 .status { font-size: var(--text-sm); font-weight: 600; color: var(--ink-2); }
@@ -420,7 +420,7 @@ onBeforeUnmount(() => {
 .station.is-failed { color: var(--warn); }
 
 .progress-track { height: 2px; background: var(--rule); overflow: hidden; }
-.progress-fill { height: 100%; width: 100%; background: var(--ink); transform-origin: left; transition: transform var(--dur-slow) var(--ease-out); }
+.progress-fill { height: 100%; width: 100%; background: var(--accent); transform-origin: left; transition: transform var(--dur-slow) var(--ease-out); }
 
 .pitch-card { margin: 0; display: grid; gap: var(--space-3); }
 .pitch-card > div { display: grid; gap: 2px; }
@@ -429,8 +429,8 @@ onBeforeUnmount(() => {
 
 .error-box { display: grid; gap: var(--space-2); padding: var(--space-4); background: var(--warn-soft); color: var(--ink); border-radius: var(--radius-sm); }
 .error-box strong { color: var(--warn); }
-.retry-btn { justify-self: start; font: inherit; font-weight: 600; padding: 8px 14px; border: 0; border-radius: var(--radius-sm); background: var(--ink); color: var(--paper); cursor: pointer; }
-.retry-btn:hover { background: var(--ink-2); }
+.retry-btn { justify-self: start; font: inherit; font-weight: 600; padding: 8px 14px; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--paper); cursor: pointer; }
+.retry-btn:hover { background: var(--accent-bright); }
 
 /* Right: reactions */
 .stream { min-height: 0; display: flex; flex-direction: column; }
@@ -439,7 +439,7 @@ onBeforeUnmount(() => {
 .view-toggle { display: inline-flex; border: 1px solid var(--rule-2); border-radius: var(--radius-sm); padding: 2px; gap: 2px; }
 .vt-btn { font: inherit; font-size: var(--text-sm); font-weight: 600; padding: 4px 12px; border: 0; border-radius: 3px; background: transparent; color: var(--ink-2); cursor: pointer; }
 .vt-btn:hover:not(.active) { background: var(--paper-3); }
-.vt-btn.active { background: var(--ink); color: var(--paper); }
+.vt-btn.active { background: var(--accent); color: var(--paper); }
 
 .list-host, .brain-host { flex: 1; min-height: 0; position: relative; }
 .stream-empty { padding: var(--space-6); max-width: 68ch; height: 100%; overflow-y: auto; }

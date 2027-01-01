@@ -1,8 +1,8 @@
 # Swarmie
 
-> Swarmie gets a startup idea reviewed by a panel of AI reviewers. A founder gives it a website link, a pasted AI chat or a few sentences. The panel reacts the way Reddit, Hacker News and Product Hunt would, and Swarmie writes a decision memo: a recommendation, what works, the risks the founder missed, the top objections and what to test next.
+> Swarmie shows a founder where a startup idea could go. They give it a website link, a pasted AI chat or a few sentences. AI describes up to 30 kinds of people the idea would meet, a model works out who gets it, who wants it, who would buy it and what stops the rest, and the founder can change the price, the buyer or the proof and see the result at once. Each drop comes with a published research finding, two real company examples and a test to run. A decision memo has the detail.
 
-The reviewers are AI agents, not real users. Swarmie helps a founder decide what to ask real people. It does not replace those conversations, prove demand or measure market size.
+The people are modelled by AI, not real users, and the picture is not a forecast. Swarmie helps a founder decide what to ask real people. It does not replace those conversations, prove demand or measure market size.
 
 ## When it fits
 
@@ -13,17 +13,17 @@ The reviewers are AI agents, not real users. Swarmie helps a founder decide what
 
 ## Review types
 
-- Validate: will the market care? Free with up to 20 reviewers.
+- Validate: who would want it, buy it, or stop, and why? Free with 100 modelled people, 8 of them asked directly.
 - Investor: is it fundable? Accepts a PDF deck. Uses a credit.
 - Launch: how will launch communities react? Uses a credit.
 
 ## Pricing
 
-- Free: Validate reviews with up to 20 reviewers. No signup on the website.
+- Free: Validate reviews with 100 modelled people. No signup on the website.
 - Try pack: $5 for 5 reviews
 - Starter pack: $15 for 20 reviews (launch price, $25 later)
 - Sprint pack: $49 for 100 reviews (launch price, $82 later)
-- One credit is one full review with up to 500 reviewers. No subscription.
+- One credit is one full review: 500 modelled people with 20 asked directly, or an Investor or Launch panel of up to 500 reviewers. No subscription.
 
 ## MCP server
 

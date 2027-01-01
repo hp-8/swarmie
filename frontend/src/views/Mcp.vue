@@ -68,8 +68,8 @@ async function copy() {
 .url { margin-top: var(--space-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
 code { font-family: var(--font-mono); font-size: var(--text-sm); overflow-wrap: anywhere; }
 .url code { flex: 1 1 320px; min-width: 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--rule-2); border-radius: var(--radius-sm); }
-.btn { font: inherit; font-weight: 700; padding: 13px 20px; border: 0; border-radius: var(--radius-sm); background: var(--ink); color: var(--paper); cursor: pointer; }
-.btn:hover { background: var(--ink-2); }
+.btn { font: inherit; font-weight: 700; padding: 13px 20px; border: 0; border-radius: var(--radius-sm); background: var(--accent); color: var(--paper); cursor: pointer; }
+.btn:hover { background: var(--accent-bright); }
 .cost, .after, .disclose { margin: var(--space-3) 0 0; font-size: var(--text-sm); line-height: 1.55; color: var(--ink-3); }
 .cost a { text-decoration: underline; text-underline-offset: 3px; color: var(--ink); }
 section { margin-top: var(--space-7); }

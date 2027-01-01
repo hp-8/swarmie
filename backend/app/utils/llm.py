@@ -214,6 +214,8 @@ def _resolve_model(tier: str) -> tuple[str, str, str]:
 paid_run: contextvars.ContextVar[bool] = contextvars.ContextVar("paid_run", default=False)
 
 _CLAUDE_DEFAULT_MODEL = "claude-opus-5-5"
+# Short reviewer comments are most of the calls, so they run on the small model.
+_CLAUDE_TIER_MODEL = {"cheap": "claude-haiku-5-5"}
 _CLAUDE_DEFAULT_EFFORT = {"cheap": "low"}  # others: model default
 
 
@@ -229,6 +231,7 @@ def _resolve_claude(tier: str) -> tuple[str, str | None] | None:
     up = t.upper()
     model = (
         os.environ.get(f"LLM_PAID_{up}_MODEL_NAME")
+        or _CLAUDE_TIER_MODEL.get(t)
         or os.environ.get("LLM_PAID_MODEL_NAME")
         or _CLAUDE_DEFAULT_MODEL
     )

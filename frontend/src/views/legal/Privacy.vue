@@ -1,10 +1,7 @@
 <template>
   <div class="legal page">
     <header class="rail">
-      <router-link to="/" class="brand-mark">
-        <span class="dot"></span>
-        <span class="brand-text">SWARMIE</span>
-      </router-link>
+      <router-link to="/" aria-label="Swarmie home"><BrandLogo /></router-link>
       <span class="rail-context">/ privacy</span>
       <router-link to="/" class="rail-far">← home</router-link>
     </header>
@@ -233,6 +230,7 @@
 </template>
 
 <script setup>
+import BrandLogo from '../../components/BrandLogo.vue'
 // static legal page
 </script>
 
@@ -242,8 +240,6 @@
   display: flex; align-items: center; gap: var(--space-4);
   padding: var(--space-3) var(--space-6); border-bottom: 1px solid var(--rule);
 }
-.brand-mark { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.22em; }
-.brand-mark .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
 .rail-context { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.08em; color: var(--ink-2); }
 .rail-far { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--ink-2); }
 .rail-far:hover { color: var(--ink); }

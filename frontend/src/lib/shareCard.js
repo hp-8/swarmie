@@ -17,6 +17,7 @@
  * reports without hidden risks (pre-V2).
  */
 
+import { LOGO_COLORS, LOGO_SIZE, THREADS, THREAD_WIDTH, threadPath } from './logo'
 import { recPhrase, verdictMeta, VERDICT_HEX } from './verdict'
 
 export const CARD_W = 1200
@@ -25,14 +26,14 @@ export const CARD_H = 630
 // tokens.css (V2 light memo) → hex for canvas, which can't read CSS vars.
 export const CARD_COLORS = {
   paper: '#ffffff',
-  paper2: '#f6f7f9',
-  rule: '#e3e6ea',
-  ink: '#1d2127',
-  ink2: '#3d434c',
-  ink3: '#5f6773',
+  paper2: '#f4f9f8',
+  rule: '#d9e3e1',
+  ink: '#10211f',
+  ink2: '#31433f',
+  ink3: '#50625e',
   accentBright: '#9a5b13', // sharpen / middling
-  live: '#2b7a4b',
-  warn: '#bf2f2a',
+  live: '#0b5b55',
+  warn: '#b8432a',
   warnHl: '#f7d4ce', // --warn-hl over white
 }
 
@@ -40,8 +41,8 @@ const ELLIPSIS = '…'
 const PAD = 64
 const MAX_TEXT_W = CARD_W - PAD * 2
 
-const FONT_DISPLAY = '"Source Serif 4", Georgia, "Times New Roman", serif'
-const FONT_SANS = '"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif'
+const FONT_DISPLAY = '"Hanken Grotesk", system-ui, sans-serif'
+const FONT_SANS = '"Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif'
 const FONT_MONO = '"JetBrains Mono", ui-monospace, SFMono-Regular, monospace'
 
 // ---------------------------------------------------------------------------
@@ -166,10 +167,10 @@ export function drawShareCard(canvas, data = {}) {
   ctx.fillRect(0, 0, CARD_W, CARD_H)
 
   // --- header: logo + wordmark · memo meta ---
-  drawLogo(ctx, PAD, 52, 36)
+  drawLogo(ctx, PAD - 9, 46, 48)
   ctx.fillStyle = C.ink
-  ctx.font = `700 26px ${FONT_SANS}`
-  ctx.fillText('Swarmie', PAD + 50, 79)
+  ctx.font = `600 30px ${FONT_SANS}`
+  ctx.fillText('Swarmie', PAD + 44, 80)
 
   ctx.fillStyle = C.ink3
   ctx.font = `500 14px ${FONT_MONO}`
@@ -315,24 +316,17 @@ function drawTrackedRight(ctx, str, right, y, tracking) {
   drawTracked(ctx, str, right - trackedWidth(ctx, str, tracking), y, tracking)
 }
 
-// The favicon mark: four colored nodes wired to a coral core.
 function drawLogo(ctx, x, y, size) {
-  const p = (v) => (v * size) / 120
-  ctx.strokeStyle = 'rgba(25, 24, 20, 0.6)'
-  ctx.lineWidth = p(3)
-  for (const [ex, ey] of [[28, 42], [92, 42], [28, 82], [92, 82]]) {
-    ctx.beginPath()
-    ctx.moveTo(x + p(60), y + p(60))
-    ctx.lineTo(x + p(ex), y + p(ey))
-    ctx.stroke()
+  ctx.save()
+  ctx.translate(x, y)
+  ctx.scale(size / LOGO_SIZE, size / LOGO_SIZE)
+  ctx.lineCap = 'round'
+  ctx.lineWidth = THREAD_WIDTH
+  for (const t of THREADS) {
+    ctx.strokeStyle = LOGO_COLORS[t.color]
+    ctx.stroke(new Path2D(threadPath(t)))
   }
-  const dots = [[60, 60, 22, '#ff6b35'], [28, 42, 9, '#2d6ef7'], [92, 42, 9, '#15c1a3'], [28, 82, 9, '#ffc94f'], [92, 82, 9, '#ff5da2']]
-  for (const [cx, cy, r, fill] of dots) {
-    ctx.fillStyle = fill
-    ctx.beginPath()
-    ctx.arc(x + p(cx), y + p(cy), p(r), 0, Math.PI * 2)
-    ctx.fill()
-  }
+  ctx.restore()
 }
 
 // ---------------------------------------------------------------------------
@@ -345,10 +339,10 @@ export async function buildShareCardBlob(data) {
   if (typeof document !== 'undefined' && document.fonts) {
     try {
       await Promise.all([
-        document.fonts.load('600 68px "Source Serif 4"'),
-        document.fonts.load('italic 500 28px "Source Serif 4"'),
-        document.fonts.load('700 30px "Public Sans"'),
-        document.fonts.load('400 20px "Public Sans"'),
+        document.fonts.load('600 68px "Hanken Grotesk"'),
+        document.fonts.load('500 28px "Hanken Grotesk"'),
+        document.fonts.load('700 30px "Hanken Grotesk"'),
+        document.fonts.load('400 20px "Hanken Grotesk"'),
         document.fonts.load('500 16px "JetBrains Mono"'),
         document.fonts.ready,
       ])

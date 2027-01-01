@@ -1,6 +1,6 @@
 <template>
   <footer class="foot">
-    <span class="brand-mark">Swarmie</span>
+    <BrandLogo />
     <span class="foot-meta">Open source. Reviewers are AI agents, not real users.</span>
     <nav class="foot-links" aria-label="Footer">
       <router-link to="/mcp">MCP</router-link>
@@ -13,12 +13,12 @@
 </template>
 
 <script setup>
+import BrandLogo from '../BrandLogo.vue'
 import { openConsentSettings } from '../../lib/consent'
 </script>
 
 <style scoped>
 .foot { max-width: 1320px; margin: 0 auto; padding: var(--space-6); border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); font-size: var(--text-sm); color: var(--ink-3); }
-.brand-mark { font-size: var(--text-md); font-weight: 700; color: var(--ink); }
 .foot-links { margin-left: auto; display: flex; flex-wrap: wrap; gap: var(--space-5); }
 .foot-links a { color: var(--ink-2); }
 .foot-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
