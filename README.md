@@ -68,6 +68,8 @@ Powered by:
 
 Validate reviews open with a picture of where the idea could go. One AI call describes up to 30 kinds of people; plain arithmetic turns them into a crowd and works out who gets it, wants it and would buy it. That keeps a 500 person review at about 22 AI calls, and lets the price, buyer and proof controls respond instantly. The model lives in `backend/app/services/swarm/outlook.py` with a tested twin in `frontend/src/lib/outlook.js`.
 
+Raise reviews use the same picture for 24 kinds of US investor. The list and round sizes are in `backend/app/data/investors.json`; AI reads the pitch against it but cannot change a number.
+
 It is a model, not a forecast, and has not been checked against real launches yet.
 
 ---

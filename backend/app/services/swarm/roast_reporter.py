@@ -49,6 +49,8 @@ class RoastReport:
     launch_brief: dict[str, Any] | None = None  # None on non-launch runs
     # --- outlook (validate runs): the crowd model behind the paths picture, see outlook.py ---
     outlook: dict[str, Any] | None = None
+    # --- ready to raise (investor runs): which kinds of investor stay in, see raise_view.py ---
+    raise_view: dict[str, Any] | None = None
     # --- PMF Readiness Index (calibrated composite; None if weights absent) ---
     pmf_index: dict[str, Any] | None = None  # {value, band, index_version, calibration_status}
     # --- advisor brief (additive; empty on old results / LLM failure) ---

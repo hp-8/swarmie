@@ -16,13 +16,13 @@ export const SWARMS = [
   {
     key: 'investor',
     tier: 'pack',
-    label: 'Investor',
+    label: 'Raise',
     blurb: 'Is it fundable?',
     enabled: true,
     agentNoun: 'investors',
-    title: 'Which deck should the panel review?',
-    sub: 'A panel of investor types reads it and tells you what they would ask, and why they would pass.',
-    placeholder: "Paste your website link, a chat or your pitch: the problem, the market, your traction, the team and what you're raising. Or upload the deck below.",
+    title: 'Ready to raise?',
+    sub: 'See which kinds of investor would stay in, and what stops the rest. US market for now.',
+    placeholder: "Your website link, an AI chat or your pitch: what it is, how far you've got, the team and how much you want to raise. Or upload your deck",
   },
   {
     key: 'launch',

@@ -60,7 +60,7 @@ SWARMS: dict[str, SwarmSpec] = {
     "investor": SwarmSpec(
         key="investor",
         label="Investor",
-        blurb="Stress-test fundability against patterns from real investor behavior.",
+        blurb="Ready to raise? How much to ask for, which kinds of investor fit, and what stops the rest.",
         agent_noun="investor",
         parser_cls=InvestorPitchParser,
         archgen_cls=InvestorArchetypeGenerator,

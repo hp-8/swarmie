@@ -1,0 +1,268 @@
+{
+ "market": "US",
+ "checked": "2027-01",
+ "sources": [
+  {
+   "fact": "One angel’s typical check is about $25,000",
+   "source": "The American Angel survey, 2016, and later reports",
+   "url": "https://prnewswire.com/news-releases/angel-investors-maintain-diverse-portfolios-with-median-check-size-of-25000-according-to-early-results-of-the-american-angel-campaign-300291949.html"
+  },
+  {
+   "fact": "An angel group puts about $267,000 into a deal on average",
+   "source": "Summary of Angel Capital Association data",
+   "url": "https://www.gritt.io/blog/how-much-do-angel-investors-invest"
+  },
+  {
+   "fact": "Y Combinator invests $500,000",
+   "source": "Y Combinator",
+   "url": "https://ycombinator.com/deal"
+  },
+  {
+   "fact": "The median US seed round is about $3.0 to $4.8 million, depending on who counts",
+   "source": "PitchBook and Carta data, as reported",
+   "url": "https://www.gritt.io/research/seed-series-a-round-sizes/"
+  }
+ ],
+ "kinds": [
+  {
+   "id": "founder_angel",
+   "name": "Founder turned angel",
+   "group": "Angels",
+   "lo": 100,
+   "hi": 2500,
+   "traction": 0,
+   "cares": "team",
+   "bar": 6
+  },
+  {
+   "id": "operator_angel",
+   "name": "Operator angel",
+   "group": "Angels",
+   "lo": 100,
+   "hi": 2000,
+   "traction": 0,
+   "cares": "edge",
+   "bar": 6
+  },
+  {
+   "id": "insider_angel",
+   "name": "{sector} insider angel",
+   "group": "Angels",
+   "lo": 100,
+   "hi": 2000,
+   "traction": 0,
+   "cares": "market",
+   "bar": 5
+  },
+  {
+   "id": "local_angel",
+   "name": "Local business angel",
+   "group": "Angels",
+   "lo": 100,
+   "hi": 1000,
+   "traction": 2,
+   "cares": "market",
+   "bar": 5
+  },
+  {
+   "id": "new_angel",
+   "name": "First time angel",
+   "group": "Angels",
+   "lo": 100,
+   "hi": 750,
+   "traction": 1,
+   "cares": "team",
+   "bar": 5
+  },
+  {
+   "id": "super_angel",
+   "name": "Full time angel",
+   "group": "Angels",
+   "lo": 250,
+   "hi": 3000,
+   "traction": 0,
+   "cares": "team",
+   "bar": 7
+  },
+  {
+   "id": "angel_group",
+   "name": "Angel group",
+   "group": "Angels",
+   "lo": 300,
+   "hi": 2000,
+   "traction": 1,
+   "cares": "market",
+   "bar": 6
+  },
+  {
+   "id": "angel_syndicate",
+   "name": "Angel syndicate",
+   "group": "Angels",
+   "lo": 300,
+   "hi": 3000,
+   "traction": 1,
+   "cares": "edge",
+   "bar": 6
+  },
+  {
+   "id": "accelerator",
+   "name": "General accelerator",
+   "group": "Accelerators",
+   "lo": 100,
+   "hi": 2000,
+   "traction": 0,
+   "cares": "team",
+   "bar": 7
+  },
+  {
+   "id": "sector_accelerator",
+   "name": "{sector} accelerator",
+   "group": "Accelerators",
+   "lo": 100,
+   "hi": 1500,
+   "traction": 0,
+   "cares": "market",
+   "bar": 6
+  },
+  {
+   "id": "studio",
+   "name": "Startup studio",
+   "group": "Accelerators",
+   "lo": 100,
+   "hi": 750,
+   "traction": 0,
+   "cares": "market",
+   "bar": 6
+  },
+  {
+   "id": "solo_gp",
+   "name": "Solo fund manager",
+   "group": "Early funds",
+   "lo": 500,
+   "hi": 3000,
+   "traction": 0,
+   "cares": "team",
+   "bar": 7
+  },
+  {
+   "id": "pre_seed",
+   "name": "Pre-seed fund",
+   "group": "Early funds",
+   "lo": 500,
+   "hi": 3000,
+   "traction": 0,
+   "cares": "market",
+   "bar": 7
+  },
+  {
+   "id": "technical",
+   "name": "Deep technology fund",
+   "group": "Early funds",
+   "lo": 750,
+   "hi": 5000,
+   "traction": 0,
+   "cares": "edge",
+   "bar": 8
+  },
+  {
+   "id": "community",
+   "name": "Community fund",
+   "group": "Early funds",
+   "lo": 300,
+   "hi": 2000,
+   "traction": 1,
+   "cares": "team",
+   "bar": 6
+  },
+  {
+   "id": "impact",
+   "name": "Impact fund",
+   "group": "Early funds",
+   "lo": 500,
+   "hi": 3000,
+   "traction": 1,
+   "cares": "market",
+   "bar": 6
+  },
+  {
+   "id": "sector_fund",
+   "name": "{sector} fund",
+   "group": "Early funds",
+   "lo": 750,
+   "hi": 5000,
+   "traction": 1,
+   "cares": "market",
+   "bar": 7
+  },
+  {
+   "id": "regional",
+   "name": "Regional fund",
+   "group": "Early funds",
+   "lo": 500,
+   "hi": 3000,
+   "traction": 2,
+   "cares": "market",
+   "bar": 6
+  },
+  {
+   "id": "seed",
+   "name": "Seed fund",
+   "group": "Seed funds",
+   "lo": 2000,
+   "hi": 6000,
+   "traction": 2,
+   "cares": "market",
+   "bar": 8
+  },
+  {
+   "id": "b2b_seed",
+   "name": "Business software seed fund",
+   "group": "Seed funds",
+   "lo": 2000,
+   "hi": 6000,
+   "traction": 2,
+   "cares": "edge",
+   "bar": 8
+  },
+  {
+   "id": "consumer_seed",
+   "name": "Consumer seed fund",
+   "group": "Seed funds",
+   "lo": 2000,
+   "hi": 6000,
+   "traction": 2,
+   "cares": "edge",
+   "bar": 8
+  },
+  {
+   "id": "multi_stage",
+   "name": "Large multi stage fund",
+   "group": "Seed funds",
+   "lo": 3000,
+   "hi": 15000,
+   "traction": 3,
+   "cares": "market",
+   "bar": 9
+  },
+  {
+   "id": "corporate",
+   "name": "Corporate investor",
+   "group": "Seed funds",
+   "lo": 2000,
+   "hi": 10000,
+   "traction": 2,
+   "cares": "edge",
+   "bar": 7
+  },
+  {
+   "id": "family_office",
+   "name": "Family office",
+   "group": "Seed funds",
+   "lo": 1000,
+   "hi": 8000,
+   "traction": 3,
+   "cares": "market",
+   "bar": 7
+  }
+ ]
+}

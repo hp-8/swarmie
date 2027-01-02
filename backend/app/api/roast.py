@@ -33,6 +33,7 @@ from . import analytics
 from ..services.job_store import RoastJob, make_store
 from ..services.link_reader import LinkError, find_link, read_link
 from ..services.swarm import outlook as outlook_model
+from ..services.swarm import raise_view as raise_model
 from ..services.swarm.pitch_parser import NOT_A_PITCH
 from ..services.swarm import (
     CHAT_SOFT_CAP,
@@ -122,6 +123,17 @@ def _build_outlook(job: RoastJob, pitch: Any, tracker: UsageTracker) -> dict | N
         return None
 
 
+def _build_raise_view(job: RoastJob, pitch: Any, tracker: UsageTracker) -> dict | None:
+    """Readiness to raise for investor runs. None falls back to the older per-investor run."""
+    if job.swarm_type != "investor":
+        return None
+    try:
+        return raise_model.RaiseBuilder(tracker=tracker).build(pitch)
+    except Exception:
+        logger.warning("[%s] raise view failed; running investors one by one", job.job_id, exc_info=True)
+        return None
+
+
 def _run_pipeline(job: RoastJob) -> None:
     """Run the full pipeline on a background thread. Updates job in place."""
     print(f"[{job.job_id}] pipeline thread STARTED", flush=True)
@@ -167,8 +179,14 @@ def _run_pipeline(job: RoastJob) -> None:
         # Stage 2 — generate archetypes
         t = _stage("generating_archetypes", 0.15)
         outlook = _build_outlook(job, pitch, tracker)
+        raising = _build_raise_view(job, pitch, tracker)
         n_voices = job.n_agents
-        if outlook:
+        runner_cls = spec.runner_cls
+        if raising:
+            archetypes = raise_model.archetypes(raising)
+            n_voices, runner_cls = len(archetypes), raise_model.InvestorVoices
+        elif outlook:
+            runner_cls = outlook_model.VoiceRunner
             n_voices = outlook_model.voices_for(job.n_agents)
             archetypes = outlook_model.archetypes(outlook, n_voices)
             n_voices = len(archetypes)
@@ -213,7 +231,7 @@ def _run_pipeline(job: RoastJob) -> None:
                     f"cost=${tracker.total_cost_usd:.4f}"
                 )
 
-        runner = (outlook_model.VoiceRunner if outlook else spec.runner_cls)(tracker=tracker)
+        runner = runner_cls(tracker=tracker)
         loop = asyncio.new_event_loop()
         try:
             asyncio.set_event_loop(loop)
@@ -257,6 +275,7 @@ def _run_pipeline(job: RoastJob) -> None:
         if deck_diagnosis is not None:
             report.deck_diagnosis = deck_diagnosis
         report.outlook = outlook
+        report.raise_view = raising
         job.report = report.to_dict()
         _push_event(job, "report", report.to_dict())
         logger.info(f"[{job.job_id}] report done in {time.time()-t:.1f}s")

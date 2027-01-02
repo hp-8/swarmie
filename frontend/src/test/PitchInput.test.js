@@ -151,11 +151,11 @@ describe('PitchInput — links and chats', () => {
 })
 
 describe('PitchInput — pack-only review types', () => {
-  it('locks Investor: shows the pack note and disables submit', async () => {
+  it('locks Raise: shows the pack note and disables submit', async () => {
     const router = makeRouter()
     await router.push('/new')
     const wrapper = mount(PitchInput, { global: { plugins: [router] } })
-    const investor = wrapper.findAll('.swarm-tab').find((b) => b.text().includes('Investor'))
+    const investor = wrapper.findAll('.swarm-tab').find((b) => b.text().includes('Raise'))
     await investor.trigger('click')
     expect(wrapper.find('.pack-note').exists()).toBe(true)
     expect(wrapper.find('button[type="submit"]').attributes('disabled')).toBeDefined()

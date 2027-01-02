@@ -14,7 +14,7 @@ The people are modelled by AI, not real users, and the picture is not a forecast
 ## Review types
 
 - Validate: who would want it, buy it, or stop, and why? Free with 100 modelled people, 8 of them asked directly.
-- Investor: is it fundable? Accepts a PDF deck. Uses a credit.
+- Raise (review type "investor"): are you ready to raise, how much, and which of 24 kinds of US investor fit? Accepts a PDF deck. Uses a credit.
 - Launch: how will launch communities react? Uses a credit.
 
 ## Pricing
@@ -23,7 +23,7 @@ The people are modelled by AI, not real users, and the picture is not a forecast
 - Try pack: $5 for 5 reviews
 - Starter pack: $15 for 20 reviews (launch price, $25 later)
 - Sprint pack: $49 for 100 reviews (launch price, $82 later)
-- One credit is one full review: 500 modelled people with 20 asked directly, or an Investor or Launch panel of up to 500 reviewers. No subscription.
+- One credit is one full review: 500 modelled people with 20 asked directly, or a Raise review, or a Launch panel of up to 500 reviewers. No subscription.
 
 ## MCP server
 
