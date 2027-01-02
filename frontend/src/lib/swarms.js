@@ -9,9 +9,9 @@ export const SWARMS = [
     blurb: 'Will the market care?',
     enabled: true,
     agentNoun: 'agents',
-    title: 'What should the panel review?',
+    title: 'What’s your idea?',
     sub: 'The more specific you are, the more useful the answer.',
-    placeholder: "Paste your website link, a ChatGPT or Claude chat, or a few sentences: what it is, who it's for and what it costs.",
+    placeholder: "Your website link, an AI chat, or a few sentences: what it is, who it's for and what it costs",
   },
   {
     key: 'investor',

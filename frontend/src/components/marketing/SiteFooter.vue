@@ -1,7 +1,7 @@
 <template>
   <footer class="foot">
     <BrandLogo />
-    <span class="foot-meta">Open source. Reviewers are AI agents, not real users.</span>
+    <span class="foot-meta">Reviewers are AI, not real users. Built by <a href="https://harshpatadia.com" target="_blank" rel="noopener">Harsh Patadia</a>.</span>
     <nav class="foot-links" aria-label="Footer">
       <router-link to="/mcp">MCP</router-link>
       <router-link to="/terms">Terms</router-link>

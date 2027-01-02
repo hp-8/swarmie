@@ -10,7 +10,7 @@
       <form class="sheet" @submit.prevent="onSubmit">
         <section class="sub-main">
           <h1 class="sub-title">{{ activeSwarm.title }}</h1>
-          <p class="sub-lede">{{ activeSwarm.sub }}</p>
+          <p v-if="swarmType !== 'validate'" class="sub-lede">{{ activeSwarm.sub }}</p>
 
           <div class="field-wrap field-pitch">
             <div class="field-head">
@@ -371,4 +371,5 @@ async function onSubmit() {
   .sub-main, .sub-side { padding: var(--space-6) var(--space-4); }
   .textarea { min-height: 260px; }
 }
+.sub-title + .field-pitch { margin-top: var(--space-5); }
 </style>
