@@ -56,7 +56,7 @@
             <span v-else class="rate-cta is-soon">Coming soon</span>
           </div>
 
-          <p class="pricing-note">Every paid review models 500 people, and can be an Investor or Launch review, with deck upload and PDF.</p>
+          <p class="pricing-note">A paid review models 500 people, or checks if you’re ready to raise. Deck upload and PDF included.</p>
           <p v-if="BILLING_ENABLED" class="rate-legal">By purchasing you confirm you're 18+ and agree to the <router-link to="/terms">Terms</router-link>.</p>
         </div>
       </section>

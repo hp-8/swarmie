@@ -65,6 +65,8 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import library from '../../data/library.json'
 import { bestMove, crowd, run, today } from '../../lib/outlook'
+import { createThreads } from '../../lib/threads'
+import './outlook.css'
 import { track } from '../../lib/thirdParty'
 
 const props = defineProps({
@@ -173,73 +175,26 @@ const summary = computed(() => {
 const svg = ref(null)
 const step = Math.ceil(o.people / 100)
 const threads = people.map((_, i) => i).filter((i) => i % step === 0)
-const spread = threads.map((i) => { const x = Math.sin(i * 78.2 + 2) * 43758.5; return x - Math.floor(x) })
-// People of one type sit together in the data; shuffle so losses thin the whole band.
-const row = [...threads.keys()].sort((a, b) => spread[a] - spread[b]).reduce((m, t, i) => { m[t] = i; return m }, [])
-let shown = null
-let frame = 0
-
-function target(w, h) {
-  const n = threads.length
-  const X = [0, 1, 2, 3].map((i) => (w * (i + 0.5)) / 4)
-  const mid = h * 0.42
-  const gap = (h * 0.76) / n
-  const { stops, get, want, buy, notice } = result.value
-  const width = [1, get / notice, want / notice, buy / notice].map((k) => k * 0.86 + 0.14)
-  return threads.map((person, t) => {
-    const at = { get: 1, want: 2, '': 9 }[stops[person]] ?? 3
-    const y = width.map((k) => mid + (row[t] - n / 2) * gap * k)
-    const pts = [y[0]]
-    let end = null
-    for (let s = 1; s < 4; s++) {
-      if (end) { pts.push(...end, ...end, ...end); continue }
-      const [x0, x1, m] = [X[s - 1], X[s], (X[s] - X[s - 1]) / 2]
-      if (at === s) {
-        const ex = x0 + (x1 - x0) * (0.5 + spread[t] * 0.35)
-        end = [ex, h * (0.88 + ((spread[t] * 7) % 1) * 0.11)]
-        pts.push(x0 + m * 0.8, y[s - 1], ex - m * 0.35, end[1], ...end)
-      } else pts.push(x0 + m, y[s - 1], x1 - m, y[s], x1, y[s])
-    }
-    return [...pts, ...(end || [w, y[3]])]
-  })
-}
-
-function paint(all) {
-  const paths = svg.value.children
-  const x0 = svg.value.clientWidth / 8
-  all.forEach((p, t) => {
-    const stop = result.value.stops[threads[t]]
-    const [y, ...c] = p.map((v) => Math.round(v * 10) / 10)
-    paths[t].setAttribute('d', `M0 ${y}L${x0} ${y}C${c.slice(0, 6)}C${c.slice(6, 12)}C${c.slice(12, 18)}L${c.slice(18)}`)
-    paths[t].setAttribute('class', !stop ? 'on' : stop === result.value.worst ? 'hot' : '')
-  })
-}
+let picture = null
 
 function draw(animate) {
-  const el = svg.value
-  if (!el?.clientWidth) return
-  cancelAnimationFrame(frame)
-  const to = target(el.clientWidth, el.clientHeight)
-  const from = shown
-  if (!animate || !from || matchMedia('(prefers-reduced-motion: reduce)').matches) { shown = to; paint(to); return }
-  const start = performance.now()
-  const tick = (now) => {
-    const u = Math.min(1, (now - start) / 700)
-    const e = 1 - (1 - u) ** 3
-    shown = to.map((p, i) => p.map((v, j) => from[i][j] + (v - from[i][j]) * e))
-    paint(shown)
-    if (u < 1) frame = requestAnimationFrame(tick)
-  }
-  frame = requestAnimationFrame(tick)
+  const { stops, worst, notice, get, want, buy } = result.value
+  const mine = threads.map((i) => stops[i])
+  picture?.draw({
+    at: mine.map((s) => (!s ? 0 : s === 'get' ? 1 : s === 'want' ? 2 : 3)),
+    counts: [notice, get, want, buy],
+    cls: mine.map((s) => (!s ? 'on' : s === worst ? 'hot' : '')),
+  }, animate)
 }
 
 let resize
 onMounted(() => {
+  picture = createThreads(svg.value, threads.length)
   draw(false)
   resize = new ResizeObserver(() => draw(false))
   resize.observe(svg.value)
 })
-onBeforeUnmount(() => { resize?.disconnect(); cancelAnimationFrame(frame) })
+onBeforeUnmount(() => { resize?.disconnect(); picture?.stop() })
 
 let tracked = false
 watch(levers, () => {
@@ -248,63 +203,3 @@ watch(levers, () => {
   if (!tracked) { tracked = true; track('outlook_explored') }
 }, { flush: 'post' })
 </script>
-
-<style scoped>
-.ol { max-width: 1200px; margin: 0 auto; padding: var(--space-6); }
-.ol-subject { margin: 0 0 var(--space-3); color: var(--ink-3); }
-.ol-title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(34px, 5vw, 64px); line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
-.ol-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-5); }
-button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-.seg { display: inline-flex; background: var(--paper-3); border-radius: var(--radius-pill); }
-.seg button { min-height: 44px; padding: 0 var(--space-4); border-radius: var(--radius-pill); font-weight: 500; transition: background var(--dur-base), color var(--dur-base); }
-.seg button:hover { color: var(--accent); }
-.seg button[aria-pressed=true] { background: var(--accent); color: var(--paper); }
-.price { display: flex; align-items: center; gap: var(--space-3); min-height: 44px; }
-.price span { white-space: nowrap; font-variant-numeric: tabular-nums; min-width: 9.6em; }
-.price input { width: 160px; height: 44px; accent-color: var(--accent); }
-.reset { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
-
-.ol-fig { display: block; width: 100%; height: clamp(220px, 32vw, 340px); margin-top: var(--space-4); overflow: visible; }
-.ol-fig path { fill: none; stroke: var(--thread-off); stroke-width: 1.3; stroke-linecap: round; transition: stroke var(--dur-slow); }
-.ol-fig path.on { stroke: var(--accent); stroke-width: 2; }
-.ol-fig path.hot { stroke: var(--hot); opacity: 0.6; }
-
-.ol-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: var(--space-2); }
-.ol-stages button { min-height: 76px; padding: var(--space-2) 0; border-top: 2px solid var(--rule); color: var(--ink-3); }
-.ol-stages button:hover { border-color: var(--accent); }
-.ol-stages button[aria-pressed=true] { border-color: var(--ink); color: var(--ink); }
-.ol-stages b { display: block; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
-.ol-stages .hot b { color: var(--hot); }
-
-.ol-why { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-7); margin-top: var(--space-5); }
-.ol-why h3 { margin: 0; font-size: var(--text-xl); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
-blockquote { margin: var(--space-3) 0 0; font-size: var(--text-lg); line-height: 1.4; color: var(--ink-2); }
-cite { display: block; margin-top: var(--space-1); font-style: normal; font-size: var(--text-sm); color: var(--ink-3); }
-.do { margin: var(--space-1) 0 0; font-size: var(--text-md); line-height: 1.5; color: var(--ink-2); }
-.move { display: grid; gap: 2px; padding: var(--space-3) var(--space-5); border-radius: var(--radius-md); background: var(--accent); color: var(--paper); font-weight: 600; text-align: left; }
-.move:hover { background: var(--accent-bright); }
-.move span { font-weight: 400; }
-.ol-more { margin-top: var(--space-5); border-top: 1px solid var(--rule); }
-summary { padding: var(--space-4) 0; font-weight: 600; cursor: pointer; }
-summary:hover { color: var(--accent); }
-.ol-more blockquote { margin: 0 0 var(--space-5); }
-dl { margin: 0; max-width: 78ch; }
-dl > div { padding: var(--space-3) 0; border-top: 1px solid var(--rule); }
-dl > div:first-child { border-top: 0; padding-top: 0; }
-dt { font-weight: 600; }
-dd { margin: 2px 0 0; line-height: 1.5; color: var(--ink-2); }
-dl a { color: var(--ink-3); font-size: var(--text-sm); text-decoration: underline; text-underline-offset: 3px; }
-dl a:hover { color: var(--accent); }
-dl i { font-style: normal; font-weight: 400; font-size: var(--text-sm); color: var(--ink-3); }
-.ol-note { margin: var(--space-3) 0 0; font-size: var(--text-sm); line-height: 1.55; color: var(--ink-3); max-width: 78ch; }
-
-@media (max-width: 767px) {
-  .ol { padding: var(--space-5) var(--space-4); }
-  .move { width: 100%; }
-  .seg { width: 100%; }
-  .seg button { flex: 1; padding: 0 var(--space-2); }
-  .price { width: 100%; }
-  .price input { flex: 1; min-width: 0; }
-  .ol-stages button { font-size: var(--text-sm); }
-}
-</style>

@@ -183,6 +183,7 @@ function drawHeader(doc, flow, { report, parsedPitch, jobId, reviewers }) {
   const conf = { low: 'Low', med: 'Medium', high: 'High' }[report.confidence] || 'Low'
   const panel = report.outlook
     ? `${report.outlook.people} people modelled · ${reviewers} asked directly`
+    : report.raise_view ? `${report.raise_view.kinds.length} kinds of investor · ${reviewers} asked directly`
     : `${reviewers} reviewers · ${spoke} spoke · ${Math.round(report.silent_share_pct || 0)}% scrolled past`
   const facts = `${panel} · Confidence ${conf}`
   flow.y += 2

@@ -52,7 +52,7 @@
             </div>
           </fieldset>
 
-          <div class="side-block field-wrap field-size">
+          <div v-if="swarmType !== 'investor'" class="side-block field-wrap field-size">
             <div class="field-head">
               <span id="size-label" class="field-label">Panel size</span>
               <span class="field-meta">{{ sizeNote }}</span>
@@ -102,7 +102,7 @@
     <transition name="launch">
       <div v-if="launching" class="launch-overlay" role="status">
         <p class="launch-label">Convening the panel</p>
-        <p class="launch-sub">{{ swarmType === 'validate' ? '' : `${agentCount} ${activeSwarm.agentNoun} · ` }}{{ deckFile ? 'reading your deck' : kind === 'link' ? 'reading your website' : 'reading your pitch' }}</p>
+        <p class="launch-sub">{{ swarmType !== 'launch' ? '' : `${agentCount} ${activeSwarm.agentNoun} · ` }}{{ deckFile ? 'reading your deck' : kind === 'link' ? 'reading your website' : 'reading your pitch' }}</p>
         <div class="launch-bar" aria-hidden="true"><span></span></div>
       </div>
     </transition>
@@ -181,6 +181,7 @@ const usesCredit = computed(() => BILLING_ENABLED && (agentCount.value > FREE_MA
 // Validate models the whole crowd, so the only real choice is quick or full.
 const sizes = computed(() => (swarmType.value === 'validate' ? [20, 500] : [20, 100, 250, 500]))
 const sizeLabel = (n) => (swarmType.value !== 'validate' ? n : n === 20 ? '100 people' : '500 people')
+// A raise review has one size: every kind of investor on the list.
 watch(sizes, (list) => { if (!list.includes(agentCount.value)) agentCount.value = list[0] })
 const sizeNote = computed(() => {
   if (usesCredit.value) return 'uses 1 credit'
@@ -193,8 +194,8 @@ const runHint = computed(() => {
   if (!hasContent.value) return 'paste something to review first'
   if (!runConsent.value) return 'agree to the terms first'
   if (!canSubmit.value) return deckFile.value ? 'PDF ready' : kind.value === 'chat_link' ? 'paste the messages, not the link' : 'add a little more detail'
-  if (deckFile.value) return `${agentCount.value} ${activeSwarm.value.agentNoun} · deck mode · ~90s`
-  return swarmType.value === 'validate' ? 'about a minute' : `${agentCount.value} ${activeSwarm.value.agentNoun}, about a minute`
+  if (deckFile.value) return 'about two minutes'
+  return swarmType.value !== 'launch' ? 'about a minute' : `${agentCount.value} ${activeSwarm.value.agentNoun}, about a minute`
 })
 
 async function onSubmit() {

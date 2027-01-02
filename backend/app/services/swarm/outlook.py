@@ -250,20 +250,24 @@ def archetypes(o: dict[str, Any], count: int) -> list[Archetype]:
     ) for i in order for t in [o["types"][i]]]
 
 
-class VoiceRunner(SwarmRunner):
+class EachOnce:
+    """Runner mixin: every reviewer given speaks exactly once, on the small model."""
+
+    @staticmethod
+    def _sample(items: list[Archetype], n_agents: int) -> list[tuple[str, Archetype]]:
+        return [(f"agent_{i:04d}", a) for i, a in enumerate(items[:n_agents])]
+
+    async def run(self, *args: Any, **kwargs: Any) -> list[Any]:
+        return await super().run(*args, **{**kwargs, "influencer_ratio": 0.0})
+
+
+class VoiceRunner(EachOnce, SwarmRunner):
     """Asks each reviewer once, without telling them what the model expects."""
 
     REACTION_SYSTEM = SwarmRunner.REACTION_SYSTEM.replace(
         '  "sentiment": <float',
         '  "stops_at": "<the FIRST thing that would stop you paying for this: clarity | need | price | '
         'budget_holder | proof | none>",\n  "sentiment": <float', 1)
-
-    @staticmethod
-    def _sample(items: list[Archetype], n_agents: int) -> list[tuple[str, Archetype]]:
-        return [(f"agent_{i:04d}", a) for i, a in enumerate(items[:n_agents])]  # each type once
-
-    async def run(self, *args: Any, **kwargs: Any) -> list[Any]:
-        return await super().run(*args, **{**kwargs, "influencer_ratio": 0.0})  # small model only
 
 
 def check(o: dict[str, Any], reactions: list[Any]) -> dict[str, int] | None:

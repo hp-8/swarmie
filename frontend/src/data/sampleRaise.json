@@ -1,0 +1,356 @@
+{
+ "market": "US",
+ "checked": "2027-01",
+ "sources": [
+  {
+   "fact": "One angel’s typical check is about $25,000",
+   "source": "The American Angel survey, 2016, and later reports",
+   "url": "https://prnewswire.com/news-releases/angel-investors-maintain-diverse-portfolios-with-median-check-size-of-25000-according-to-early-results-of-the-american-angel-campaign-300291949.html"
+  },
+  {
+   "fact": "An angel group puts about $267,000 into a deal on average",
+   "source": "Summary of Angel Capital Association data",
+   "url": "https://www.gritt.io/blog/how-much-do-angel-investors-invest"
+  },
+  {
+   "fact": "Y Combinator invests $500,000",
+   "source": "Y Combinator",
+   "url": "https://ycombinator.com/deal"
+  },
+  {
+   "fact": "The median US seed round is about $3.0 to $4.8 million, depending on who counts",
+   "source": "PitchBook and Carta data, as reported",
+   "url": "https://www.gritt.io/research/seed-series-a-round-sizes/"
+  }
+ ],
+ "amount_known": true,
+ "amount": 2000,
+ "traction": 1,
+ "scores": {
+  "team": 6.0,
+  "market": 6.0,
+  "edge": 5.0
+ },
+ "fixes": {
+  "team": "Name who will sell to schools, and their track record.",
+  "market": "Count the schools you can reach this year, not all schools.",
+  "edge": "Show what you read that the big apps get wrong.",
+  "traction": "Get three schools to pay, even a little."
+ },
+ "questions": [
+  "Teachers use it, but who signs the cheque?",
+  "What happens when it marks a child’s work wrong?",
+  "Schools buy once a year. How do you survive the wait?",
+  "Why won’t a big classroom app add this next term?",
+  "Where is pupils’ work stored, and who can see it?"
+ ],
+ "kinds": [
+  {
+   "id": "founder_angel",
+   "name": "Founder turned angel",
+   "group": "Angels",
+   "lo": 100,
+   "hi": 2500,
+   "traction": 0,
+   "cares": "team",
+   "bar": 6,
+   "fit": true,
+   "worry": "I like it, but who is selling to schools?"
+  },
+  {
+   "id": "operator_angel",
+   "name": "Operator angel",
+   "group": "Angels",
+   "lo": 100,
+   "hi": 2000,
+   "traction": 0,
+   "cares": "edge",
+   "bar": 6,
+   "fit": true,
+   "worry": "What stops a big app copying this?"
+  },
+  {
+   "id": "insider_angel",
+   "name": "Education insider angel",
+   "group": "Angels",
+   "lo": 100,
+   "hi": 2000,
+   "traction": 0,
+   "cares": "market",
+   "bar": 5,
+   "fit": true,
+   "worry": "Schools buy slowly. Do you know the calendar?"
+  },
+  {
+   "id": "local_angel",
+   "name": "Local business angel",
+   "group": "Angels",
+   "lo": 100,
+   "hi": 1000,
+   "traction": 2,
+   "cares": "market",
+   "bar": 5,
+   "fit": true,
+   "worry": "I want to see someone pay first."
+  },
+  {
+   "id": "new_angel",
+   "name": "First time angel",
+   "group": "Angels",
+   "lo": 100,
+   "hi": 750,
+   "traction": 1,
+   "cares": "team",
+   "bar": 5,
+   "fit": true,
+   "worry": "I’d want to see teachers using it."
+  },
+  {
+   "id": "super_angel",
+   "name": "Full time angel",
+   "group": "Angels",
+   "lo": 250,
+   "hi": 3000,
+   "traction": 0,
+   "cares": "team",
+   "bar": 7,
+   "fit": true,
+   "worry": "Show me a founder who can sell."
+  },
+  {
+   "id": "angel_group",
+   "name": "Angel group",
+   "group": "Angels",
+   "lo": 300,
+   "hi": 2000,
+   "traction": 1,
+   "cares": "market",
+   "bar": 6,
+   "fit": true,
+   "worry": "Our members will ask about pupil data."
+  },
+  {
+   "id": "angel_syndicate",
+   "name": "Angel syndicate",
+   "group": "Angels",
+   "lo": 300,
+   "hi": 3000,
+   "traction": 1,
+   "cares": "edge",
+   "bar": 6,
+   "fit": true,
+   "worry": "I need a clearer reason you win."
+  },
+  {
+   "id": "accelerator",
+   "name": "General accelerator",
+   "group": "Accelerators",
+   "lo": 100,
+   "hi": 2000,
+   "traction": 0,
+   "cares": "team",
+   "bar": 7,
+   "fit": true,
+   "worry": "Can this team move fast enough?"
+  },
+  {
+   "id": "sector_accelerator",
+   "name": "Education accelerator",
+   "group": "Accelerators",
+   "lo": 100,
+   "hi": 1500,
+   "traction": 0,
+   "cares": "market",
+   "bar": 6,
+   "fit": true,
+   "worry": "Happy to help you find pilot schools."
+  },
+  {
+   "id": "studio",
+   "name": "Startup studio",
+   "group": "Accelerators",
+   "lo": 100,
+   "hi": 750,
+   "traction": 0,
+   "cares": "market",
+   "bar": 6,
+   "fit": true,
+   "worry": "We’d rather start ideas ourselves."
+  },
+  {
+   "id": "solo_gp",
+   "name": "Solo fund manager",
+   "group": "Early funds",
+   "lo": 500,
+   "hi": 3000,
+   "traction": 0,
+   "cares": "team",
+   "bar": 7,
+   "fit": true,
+   "worry": "Strong story, thin team."
+  },
+  {
+   "id": "pre_seed",
+   "name": "Pre-seed fund",
+   "group": "Early funds",
+   "lo": 500,
+   "hi": 3000,
+   "traction": 0,
+   "cares": "market",
+   "bar": 7,
+   "fit": true,
+   "worry": "How big can this get beyond marking?"
+  },
+  {
+   "id": "technical",
+   "name": "Deep technology fund",
+   "group": "Early funds",
+   "lo": 750,
+   "hi": 5000,
+   "traction": 0,
+   "cares": "edge",
+   "bar": 8,
+   "fit": true,
+   "worry": "The reading is good, but is it new?"
+  },
+  {
+   "id": "community",
+   "name": "Community fund",
+   "group": "Early funds",
+   "lo": 300,
+   "hi": 2000,
+   "traction": 1,
+   "cares": "team",
+   "bar": 6,
+   "fit": true,
+   "worry": "Who are your first ten schools?"
+  },
+  {
+   "id": "impact",
+   "name": "Impact fund",
+   "group": "Early funds",
+   "lo": 500,
+   "hi": 3000,
+   "traction": 1,
+   "cares": "market",
+   "bar": 6,
+   "fit": true,
+   "worry": "Show me hours saved, not sign ups."
+  },
+  {
+   "id": "sector_fund",
+   "name": "Education fund",
+   "group": "Early funds",
+   "lo": 750,
+   "hi": 5000,
+   "traction": 1,
+   "cares": "market",
+   "bar": 7,
+   "fit": true,
+   "worry": "Budget sits with schools, not teachers."
+  },
+  {
+   "id": "regional",
+   "name": "Regional fund",
+   "group": "Early funds",
+   "lo": 500,
+   "hi": 3000,
+   "traction": 2,
+   "cares": "market",
+   "bar": 6,
+   "fit": true,
+   "worry": "Come back with paying schools."
+  },
+  {
+   "id": "seed",
+   "name": "Seed fund",
+   "group": "Seed funds",
+   "lo": 2000,
+   "hi": 6000,
+   "traction": 2,
+   "cares": "market",
+   "bar": 8,
+   "fit": true,
+   "worry": "Too early without revenue."
+  },
+  {
+   "id": "b2b_seed",
+   "name": "Business software seed fund",
+   "group": "Seed funds",
+   "lo": 2000,
+   "hi": 6000,
+   "traction": 2,
+   "cares": "edge",
+   "bar": 8,
+   "fit": true,
+   "worry": "Where are the yearly contracts?"
+  },
+  {
+   "id": "consumer_seed",
+   "name": "Consumer seed fund",
+   "group": "Seed funds",
+   "lo": 2000,
+   "hi": 6000,
+   "traction": 2,
+   "cares": "edge",
+   "bar": 8,
+   "fit": false,
+   "worry": "Schools aren’t our kind of buyer."
+  },
+  {
+   "id": "multi_stage",
+   "name": "Large multi stage fund",
+   "group": "Seed funds",
+   "lo": 3000,
+   "hi": 15000,
+   "traction": 3,
+   "cares": "market",
+   "bar": 9,
+   "fit": true,
+   "worry": "We’d need to see real growth."
+  },
+  {
+   "id": "corporate",
+   "name": "Corporate investor",
+   "group": "Seed funds",
+   "lo": 2000,
+   "hi": 10000,
+   "traction": 2,
+   "cares": "edge",
+   "bar": 7,
+   "fit": true,
+   "worry": "Could it work inside our products?"
+  },
+  {
+   "id": "family_office",
+   "name": "Family office",
+   "group": "Seed funds",
+   "lo": 1000,
+   "hi": 8000,
+   "traction": 3,
+   "cares": "market",
+   "bar": 7,
+   "fit": true,
+   "worry": "We prefer steady revenue."
+  }
+ ],
+ "today": {
+  "open": 24,
+  "meet": 18,
+  "look": 13,
+  "want": 5,
+  "lost": {
+   "fit": 1,
+   "small": 1,
+   "big": 4,
+   "traction": 5,
+   "team": 3,
+   "market": 2,
+   "edge": 3
+  }
+ },
+ "best": {
+  "what": "team",
+  "want": 8
+ }
+}

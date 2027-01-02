@@ -1,0 +1,459 @@
+[
+ {
+  "amount": 100,
+  "traction": 0,
+  "result": {
+   "open": 24,
+   "meet": 8,
+   "look": 6,
+   "want": 4,
+   "lost": {
+    "fit": 1,
+    "small": 15,
+    "big": 0,
+    "traction": 2,
+    "team": 1,
+    "market": 0,
+    "edge": 1
+   }
+  },
+  "best": {
+   "what": "traction",
+   "want": 5
+  }
+ },
+ {
+  "amount": 500,
+  "traction": 0,
+  "result": {
+   "open": 24,
+   "meet": 16,
+   "look": 9,
+   "want": 4,
+   "lost": {
+    "fit": 1,
+    "small": 7,
+    "big": 0,
+    "traction": 7,
+    "team": 3,
+    "market": 1,
+    "edge": 1
+   }
+  },
+  "best": {
+   "what": "traction",
+   "want": 8
+  }
+ },
+ {
+  "amount": 1000,
+  "traction": 0,
+  "result": {
+   "open": 24,
+   "meet": 17,
+   "look": 9,
+   "want": 3,
+   "lost": {
+    "fit": 1,
+    "small": 4,
+    "big": 2,
+    "traction": 8,
+    "team": 3,
+    "market": 1,
+    "edge": 2
+   }
+  },
+  "best": {
+   "what": "traction",
+   "want": 6
+  }
+ },
+ {
+  "amount": 2000,
+  "traction": 0,
+  "result": {
+   "open": 24,
+   "meet": 18,
+   "look": 8,
+   "want": 2,
+   "lost": {
+    "fit": 1,
+    "small": 1,
+    "big": 4,
+    "traction": 10,
+    "team": 3,
+    "market": 1,
+    "edge": 2
+   }
+  },
+  "best": {
+   "what": "traction",
+   "want": 5
+  }
+ },
+ {
+  "amount": 4000,
+  "traction": 0,
+  "result": {
+   "open": 24,
+   "meet": 7,
+   "look": 1,
+   "want": 0,
+   "lost": {
+    "fit": 1,
+    "small": 0,
+    "big": 16,
+    "traction": 6,
+    "team": 0,
+    "market": 0,
+    "edge": 1
+   }
+  },
+  "best": null
+ },
+ {
+  "amount": 100,
+  "traction": 1,
+  "result": {
+   "open": 24,
+   "meet": 8,
+   "look": 7,
+   "want": 5,
+   "lost": {
+    "fit": 1,
+    "small": 15,
+    "big": 0,
+    "traction": 1,
+    "team": 1,
+    "market": 0,
+    "edge": 1
+   }
+  },
+  "best": {
+   "what": "traction",
+   "want": 6
+  }
+ },
+ {
+  "amount": 500,
+  "traction": 1,
+  "result": {
+   "open": 24,
+   "meet": 16,
+   "look": 14,
+   "want": 8,
+   "lost": {
+    "fit": 1,
+    "small": 7,
+    "big": 0,
+    "traction": 2,
+    "team": 3,
+    "market": 1,
+    "edge": 2
+   }
+  },
+  "best": {
+   "what": "team",
+   "want": 11
+  }
+ },
+ {
+  "amount": 1000,
+  "traction": 1,
+  "result": {
+   "open": 24,
+   "meet": 17,
+   "look": 14,
+   "want": 6,
+   "lost": {
+    "fit": 1,
+    "small": 4,
+    "big": 2,
+    "traction": 3,
+    "team": 3,
+    "market": 2,
+    "edge": 3
+   }
+  },
+  "best": {
+   "what": "team",
+   "want": 9
+  }
+ },
+ {
+  "amount": 2000,
+  "traction": 1,
+  "result": {
+   "open": 24,
+   "meet": 18,
+   "look": 13,
+   "want": 5,
+   "lost": {
+    "fit": 1,
+    "small": 1,
+    "big": 4,
+    "traction": 5,
+    "team": 3,
+    "market": 2,
+    "edge": 3
+   }
+  },
+  "best": {
+   "what": "team",
+   "want": 8
+  }
+ },
+ {
+  "amount": 4000,
+  "traction": 1,
+  "result": {
+   "open": 24,
+   "meet": 7,
+   "look": 2,
+   "want": 0,
+   "lost": {
+    "fit": 1,
+    "small": 0,
+    "big": 16,
+    "traction": 5,
+    "team": 0,
+    "market": 1,
+    "edge": 1
+   }
+  },
+  "best": {
+   "what": "market",
+   "want": 1
+  }
+ },
+ {
+  "amount": 100,
+  "traction": 2,
+  "result": {
+   "open": 24,
+   "meet": 8,
+   "look": 8,
+   "want": 6,
+   "lost": {
+    "fit": 1,
+    "small": 15,
+    "big": 0,
+    "traction": 0,
+    "team": 1,
+    "market": 0,
+    "edge": 1
+   }
+  },
+  "best": {
+   "what": "team",
+   "want": 7
+  }
+ },
+ {
+  "amount": 500,
+  "traction": 2,
+  "result": {
+   "open": 24,
+   "meet": 16,
+   "look": 16,
+   "want": 10,
+   "lost": {
+    "fit": 1,
+    "small": 7,
+    "big": 0,
+    "traction": 0,
+    "team": 3,
+    "market": 1,
+    "edge": 2
+   }
+  },
+  "best": {
+   "what": "team",
+   "want": 13
+  }
+ },
+ {
+  "amount": 1000,
+  "traction": 2,
+  "result": {
+   "open": 24,
+   "meet": 17,
+   "look": 16,
+   "want": 8,
+   "lost": {
+    "fit": 1,
+    "small": 4,
+    "big": 2,
+    "traction": 1,
+    "team": 3,
+    "market": 2,
+    "edge": 3
+   }
+  },
+  "best": {
+   "what": "team",
+   "want": 11
+  }
+ },
+ {
+  "amount": 2000,
+  "traction": 2,
+  "result": {
+   "open": 24,
+   "meet": 18,
+   "look": 17,
+   "want": 6,
+   "lost": {
+    "fit": 1,
+    "small": 1,
+    "big": 4,
+    "traction": 1,
+    "team": 3,
+    "market": 3,
+    "edge": 5
+   }
+  },
+  "best": {
+   "what": "team",
+   "want": 9
+  }
+ },
+ {
+  "amount": 4000,
+  "traction": 2,
+  "result": {
+   "open": 24,
+   "meet": 7,
+   "look": 5,
+   "want": 0,
+   "lost": {
+    "fit": 1,
+    "small": 0,
+    "big": 16,
+    "traction": 2,
+    "team": 0,
+    "market": 2,
+    "edge": 3
+   }
+  },
+  "best": {
+   "what": "market",
+   "want": 2
+  }
+ },
+ {
+  "amount": 100,
+  "traction": 3,
+  "result": {
+   "open": 24,
+   "meet": 8,
+   "look": 8,
+   "want": 6,
+   "lost": {
+    "fit": 1,
+    "small": 15,
+    "big": 0,
+    "traction": 0,
+    "team": 1,
+    "market": 0,
+    "edge": 1
+   }
+  },
+  "best": {
+   "what": "team",
+   "want": 7
+  }
+ },
+ {
+  "amount": 500,
+  "traction": 3,
+  "result": {
+   "open": 24,
+   "meet": 16,
+   "look": 16,
+   "want": 10,
+   "lost": {
+    "fit": 1,
+    "small": 7,
+    "big": 0,
+    "traction": 0,
+    "team": 3,
+    "market": 1,
+    "edge": 2
+   }
+  },
+  "best": {
+   "what": "team",
+   "want": 13
+  }
+ },
+ {
+  "amount": 1000,
+  "traction": 3,
+  "result": {
+   "open": 24,
+   "meet": 17,
+   "look": 17,
+   "want": 8,
+   "lost": {
+    "fit": 1,
+    "small": 4,
+    "big": 2,
+    "traction": 0,
+    "team": 3,
+    "market": 3,
+    "edge": 3
+   }
+  },
+  "best": {
+   "what": "team",
+   "want": 11
+  }
+ },
+ {
+  "amount": 2000,
+  "traction": 3,
+  "result": {
+   "open": 24,
+   "meet": 18,
+   "look": 18,
+   "want": 6,
+   "lost": {
+    "fit": 1,
+    "small": 1,
+    "big": 4,
+    "traction": 0,
+    "team": 3,
+    "market": 4,
+    "edge": 5
+   }
+  },
+  "best": {
+   "what": "market",
+   "want": 10
+  }
+ },
+ {
+  "amount": 4000,
+  "traction": 3,
+  "result": {
+   "open": 24,
+   "meet": 7,
+   "look": 7,
+   "want": 0,
+   "lost": {
+    "fit": 1,
+    "small": 0,
+    "big": 16,
+    "traction": 0,
+    "team": 0,
+    "market": 4,
+    "edge": 3
+   }
+  },
+  "best": {
+   "what": "market",
+   "want": 3
+  }
+ }
+]

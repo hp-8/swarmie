@@ -96,9 +96,15 @@
 
     <main v-else-if="report" class="memo-main scroll-zone">
       <OutlookView v-if="report.outlook" :outlook="report.outlook" :subject="parsedPitch?.one_liner || ''" />
+      <RaiseView v-else-if="report.raise_view" :data="report.raise_view" :subject="parsedPitch?.one_liner || ''">
+        <details v-if="deckDiagnosis" class="ol-more">
+          <summary>Your deck, slide by slide</summary>
+          <DeckDiagnosis :d="deckDiagnosis" />
+        </details>
+      </RaiseView>
       <!-- With an outlook the memo is the detail behind it; without one it is the result. -->
-      <component :is="report.outlook ? 'details' : 'div'" class="memo-more">
-        <summary v-if="report.outlook">Read the full memo</summary>
+      <component :is="hasPicture ? 'details' : 'div'" class="memo-more">
+        <summary v-if="hasPicture">Read the full memo</summary>
         <DecisionMemo
           :report="report"
           :parsed-pitch="parsedPitch"
@@ -107,7 +113,7 @@
           :reaction-count="reactions.length"
         >
           <template #extra>
-            <DeckDiagnosis v-if="deckDiagnosis" :d="deckDiagnosis" />
+            <DeckDiagnosis v-if="deckDiagnosis && !hasPicture" :d="deckDiagnosis" />
             <LaunchBrief v-else-if="launchBrief" :b="launchBrief" />
           </template>
         </DecisionMemo>
@@ -140,6 +146,7 @@ import AgentChatPanel from './AgentChatPanel.vue'
 import AiDisclosure from '../../components/AiDisclosure.vue'
 import DeckDiagnosis from '../../components/swarm/DeckDiagnosis.vue'
 import LaunchBrief from '../../components/swarm/LaunchBrief.vue'
+import RaiseView from '../../components/swarm/RaiseView.vue'
 import OutlookView from '../../components/swarm/OutlookView.vue'
 import DecisionMemo from '../../components/swarm/DecisionMemo.vue'
 import FeedbackWidget from '../../components/feedback/FeedbackWidget.vue'
@@ -254,6 +261,7 @@ const swarmType = ref('validate')
 const copy = computed(() => COPY[swarmType.value] || COPY.validate)
 
 // Deck diagnosis computed
+const hasPicture = computed(() => !!(report.value?.outlook || report.value?.raise_view))
 const deckDiagnosis = computed(() => report.value?.deck_diagnosis ?? null)
 
 // Launch brief computed

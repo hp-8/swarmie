@@ -4,7 +4,7 @@ The full token system lives in `frontend/src/styles/tokens.css` (OKLCH, locked).
 
 ## World
 A hundred threads, one per person, moving through an idea until some of them stop. The outlook
-(`OutlookView.vue`) is the product and the picture on every page that sells it. Everything around it is calm.
+(`OutlookView.vue`, and `RaiseView.vue` for investors) is the product and the picture on every page that sells it. Everything around it is calm.
 
 ## Color (OKLCH, see tokens.css)
 - **Paper:** white, with pale teal `--paper-2/3/4` steps. **Ink:** near-black teal.
